@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniMax-M4 前端模板挑选工作台 (5 套预览)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #090b10;
+      color: #f1f5f9;
+    }
+
+    .studio-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .studio-bar {
+      min-height: 54px;
+      background: rgba(13, 17, 26, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      gap: 12px;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+
+    .studio-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .m4-badge {
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .studio-hint {
+      font-size: 12.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .tpl-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .tpl-tabs::-webkit-scrollbar { display: none; }
+
+    .tpl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tpl-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .tpl-btn.active {
+      background: #3b82f6;
+      border-color: #60a5fa;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.45);
+    }
+    .tpl-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tpl-btn.active .tpl-num {
+      background: #fff;
+      color: #2563eb;
+    }
+
+    .studio-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .device-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .dev-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dev-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .open-link {
+      text-decoration: none;
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      background: rgba(59, 130, 246, 0.12);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .open-link:hover { background: rgba(59, 130, 246, 0.25); }
+
+    /* Viewport Stage */
+    .stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 20%, #172033 0%, #090b10 75%);
+      overflow: auto;
+    }
+
+    .frame-wrap {
+      width: 100%;
+      height: 100%;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .frame-wrap.mobile-mode {
+      width: 396px;
+      height: min(852px, calc(100vh - 82px));
+      border-radius: 38px;
+      border: 10px solid #1e293b;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      background: #000;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+      display: block;
+    }
+
+    @media (max-width: 860px) {
+      .studio-hint, .device-toggle { display: none; }
+      .studio-bar { padding: 6px 10px; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="studio-bar">
+      <div class="studio-left">
+        <span class="m4-badge">MiniMax-M4 设计</span>
+        <span class="studio-hint">点击切换 5 套完整可用模板（看中哪套直接告诉助手编号）：</span>
+      </div>
+
+      <nav id="tplTabs" class="tpl-tabs">
+        <button class="tpl-btn active" data-id="1" data-src="template-1.html">
+          <span class="tpl-num">1</span><span>极夜星环 · Linear 风</span>
+        </button>
+        <button class="tpl-btn" data-id="2" data-src="template-2.html">
+          <span class="tpl-num">2</span><span>纸墨书院 · 暖调杂志</span>
+        </button>
+        <button class="tpl-btn" data-id="3" data-src="template-3.html">
+          <span class="tpl-num">3</span><span>冲刺牌组 · 抽认卡闯关</span>
+        </button>
+        <button class="tpl-btn" data-id="4" data-src="template-4.html">
+          <span class="tpl-num">4</span><span>流体空间 · Apple 毛玻璃</span>
+        </button>
+        <button class="tpl-btn" data-id="5" data-src="template-5.html">
+          <span class="tpl-num">5</span><span>极客终端 · Cyber IDE</span>
+        </button>
+      </nav>
+
+      <div class="studio-right">
+        <div class="device-toggle">
+          <button class="dev-btn active" data-mode="desktop">🖥️ 桌面</button>
+          <button class="dev-btn" data-mode="mobile">📱 手机</button>
+        </div>
+        <a id="openDirect" class="open-link" href="template-1.html" target="_blank" rel="noopener">↗ 独立打开</a>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div id="frameWrap" class="frame-wrap">
+        <iframe id="previewFrame" src="template-1.html" title="Template Preview"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tpl-btn');
+    const frame = document.getElementById('previewFrame');
+    const openDirect = document.getElementById('openDirect');
+    const frameWrap = document.getElementById('frameWrap');
+
+    function selectTemplate(id) {
+      const target = document.querySelector(`.tpl-btn[data-id="${id}"]`) || tabs[0];
+      tabs.forEach((b) => b.classList.remove('active'));
+      target.classList.add('active');
+      const src = target.dataset.src;
+      frame.src = src;
+      openDirect.href = src;
+      history.replaceState(null, '', '#' + target.dataset.id);
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => selectTemplate(btn.dataset.id));
+    });
+
+    document.querySelectorAll('.dev-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dev-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        frameWrap.classList.toggle('mobile-mode', btn.dataset.mode === 'mobile');
+      });
+    });
+
+    // Load initial template from hash (#1..#5)
+    const initId = (location.hash || '').replace('#', '');
+    if (['1', '2', '3', '4', '5'].includes(initId)) {
+      selectTemplate(initId);
+    }
+  </script>
+</body>
+</html>

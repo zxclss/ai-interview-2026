@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f0f4f8">
+<title>2026 AI 岗位高频面试 20 题与 60+ 深水区连环追问手册</title>
+<style>
+:root {
+  --bg: #f0f4f8;
+  --bg-2: #e8eef6;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef3f9;
+  --text: #122033;
+  --text-2: #42526b;
+  --text-3: #7a899f;
+  --line: #dfe7f1;
+  --line-strong: #cbd7e6;
+  --blue: #2563eb;
+  --blue-2: #1d4ed8;
+  --blue-soft: #eaf1ff;
+  --green: #10b981;
+  --green-2: #059669;
+  --green-soft: #e8fbf4;
+  --orange: #f59e0b;
+  --orange-2: #d97706;
+  --orange-soft: #fff6df;
+  --red: #ef4444;
+  --red-soft: #fff0f0;
+  --purple: #7c3aed;
+  --purple-soft: #f2ecff;
+  --shadow-sm: 0 2px 8px rgba(28, 55, 90, .07);
+  --shadow-md: 0 12px 32px rgba(28, 55, 90, .10);
+  --shadow-lg: 0 24px 60px rgba(28, 55, 90, .14);
+  --shadow-card: 0 1px 0 rgba(255,255,255,.9) inset, 0 22px 50px rgba(37, 99, 235, .10), 0 4px 14px rgba(28, 55, 90, .08);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --header-h: 76px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+html[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-2: #101a2c;
+  --surface: #131d2e;
+  --surface-2: #172338;
+  --surface-3: #1d2b43;
+  --text: #e8eef8;
+  --text-2: #b3c0d4;
+  --text-3: #7f90aa;
+  --line: #26354d;
+  --line-strong: #344763;
+  --blue: #60a5fa;
+  --blue-2: #93c5fd;
+  --blue-soft: rgba(59, 130, 246, .16);
+  --green: #34d399;
+  --green-2: #6ee7b7;
+  --green-soft: rgba(16, 185, 129, .15);
+  --orange: #fbbf24;
+  --orange-2: #fcd34d;
+  --orange-soft: rgba(245, 158, 11, .15);
+  --red: #f87171;
+  --red-soft: rgba(239, 68, 68, .15);
+  --purple: #a78bfa;
+  --purple-soft: rgba(124, 58, 237, .17);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .25);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, .30);
+  --shadow-lg: 0 26px 70px rgba(0, 0, 0, .42);
+  --shadow-card: 0 1px 0 rgba(255,255,255,.04) inset, 0 24px 60px rgba(0, 0, 0, .32), 0 4px 16px rgba(0, 0, 0, .22);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-width: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  background:
+    radial-gradient(900px 500px at 8% -8%, rgba(37, 99, 235, .13), transparent 62%),
+    radial-gradient(800px 500px at 96% 2%, rgba(16, 185, 129, .10), transparent 58%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .42;
+  background-image: radial-gradient(rgba(37, 99, 235, .13) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.5), transparent 55%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.5), transparent 55%);
+  z-index: -1;
+}
+button, input, summary { font: inherit; }
+button { color: inherit; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+::selection { background: rgba(37, 99, 235, .22); }
+[hidden] { display: none !important; }
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .32);
+  outline-offset: 2px;
+}
+
+/* 顶部应用栏 */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: var(--header-h);
+  padding: 12px 22px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  box-shadow: 0 8px 30px rgba(28, 55, 90, .06);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+}
+.header-inner {
+  width: min(1500px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: #fff;
+  font-size: 22px;
+  background: linear-gradient(135deg, #2563eb 0%, #4f7cff 50%, #10b981 130%);
+  box-shadow: 0 9px 20px rgba(37, 99, 235, .28), inset 0 1px 0 rgba(255,255,255,.35);
+  transform: rotate(-3deg);
+}
+.brand-text { min-width: 0; }
+.brand-title {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-subtitle {
+  margin-top: 2px;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-progress {
+  flex: 0 1 250px;
+  min-width: 150px;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.progress-meta strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+}
+.progress-track {
+  height: 9px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(28,55,90,.10);
+}
+.progress-bar {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  transition: width .5s cubic-bezier(.2,.8,.2,1);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+}
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+}
+.segmented button {
+  border: 0;
+  background: transparent;
+  padding: 8px 13px;
+  border-radius: 10px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .2s ease;
+}
+.segmented button:hover { color: var(--text); }
+.segmented button.active {
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, .28);
+}
+.icon-btn,
+.pill-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+}
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 18px;
+}
+.icon-btn:hover,
+.pill-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+.mode-btn {
+  height: 42px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.mode-btn .switch {
+  width: 30px;
+  height: 18px;
+  position: relative;
+  border-radius: 99px;
+  background: var(--line-strong);
+  transition: background .2s ease;
+}
+.mode-btn .switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  transition: transform .2s ease;
+}
+.mode-btn.active {
+  color: var(--orange-2);
+  border-color: color-mix(in srgb, var(--orange) 50%, var(--line));
+  background: var(--orange-soft);
+}
+.mode-btn.active .switch { background: var(--orange); }
+.mode-btn.active .switch::after { transform: translateX(12px); }
+
+/* 主体 */
+.page-shell {
+  width: min(1500px, 100%);
+  margin: 0 auto;
+  padding: 22px 22px 90px;
+}
+.hero-strip {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--surface) 94%, transparent), color-mix(in srgb, var(--blue-soft) 70%, var(--surface)));
+  box-shadow: var(--shadow-sm);
+}
+.hero-strip::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  right: -90px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16,185,129,.20), transparent 68%);
+  pointer-events: none;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  color: var(--blue);
+  background: var(--blue-soft);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+.hero-title {
+  margin: 10px 0 4px;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.hero-desc {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.hero-stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+}
+.stat-card {
+  min-width: 96px;
+  padding: 12px 14px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+}
+.stat-card strong {
+  display: block;
+  font-size: 23px;
+  line-height: 1.1;
+  font-weight: 850;
+}
+.stat-card span {
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 700;
+}
+.stat-card.blue strong { color: var(--blue); }
+.stat-card.orange strong { color: var(--orange-2); }
+.stat-card.green strong { color: var(--green-2); }
+
+/* 工具栏 */
+.toolbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+.search-box {
+  position: relative;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  pointer-events: none;
+}
+.search-box input {
+  width: 100%;
+  height: 46px;
+  padding: 0 44px 0 42px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  outline: 0;
+  color: var(--text);
+  background: var(--surface-2);
+  font-size: 14px;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.search-box input::placeholder { color: var(--text-3); }
+.search-box input:focus {
+  border-color: var(--blue);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 15%, transparent);
+}
+.clear-search {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--text-3);
+  background: transparent;
+  cursor: pointer;
+}
+.clear-search:hover { background: var(--surface-3); color: var(--text); }
+.filter-scroll {
+  flex: 2 1 520px;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+}
+.filter-scroll::-webkit-scrollbar { display: none; }
+.filter-chip {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text-2);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .18s ease;
+}
+.filter-chip:hover { border-color: var(--blue); color: var(--blue); }
+.filter-chip.active {
+  color: #fff;
+  border-color: var(--blue);
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  box-shadow: 0 7px 16px rgba(37,99,235,.22);
+}
+.filter-chip[data-filter="unmastered"].active {
+  border-color: var(--orange);
+  background: linear-gradient(135deg, #f59e0b, #fb923c);
+  box-shadow: 0 7px 16px rgba(245,158,11,.22);
+}
+.result-count {
+  flex: 0 0 auto;
+  min-width: 74px;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* 题号地图 */
+.map-panel {
+  margin-bottom: 16px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+.map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+.map-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-3);
+  font-size: 11px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.legend-dot.green { background: var(--green); }
+.legend-dot.blue { background: var(--blue); }
+.question-map {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 7px;
+}
+.map-pill {
+  position: relative;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--text-2);
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s cubic-bezier(.2,.9,.3,1.3), background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.map-pill:hover { transform: translateY(-2px); border-color: var(--blue); color: var(--blue); }
+.map-pill.mastered {
+  color: var(--green-2);
+  border-color: color-mix(in srgb, var(--green) 45%, var(--line));
+  background: var(--green-soft);
+}
+.map-pill.mastered::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--green);
+}
+.map-pill.current {
+  z-index: 2;
+  color: #fff;
+  border-color: var(--blue);
+  background: linear-gradient(135deg, #2563eb, #4f7cff);
+  box-shadow: 0 8px 18px rgba(37,99,235,.34);
+  transform: translateY(-3px) scale(1.12);
+}
+.map-pill.current.mastered::after { border-color: var(--blue); }
+.map-pill.filtered-out { opacity: .32; }
+.map-pill.filtered-out:hover { opacity: .8; }
+
+/* 单卡舞台 */
+.stage-wrap {
+  position: relative;
+  padding: 4px 0 18px;
+}
+.stage-wrap::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 20px;
+  bottom: 4px;
+  border-radius: 36px;
+  background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(16,185,129,.10));
+  filter: blur(22px);
+  z-index: -1;
+}
+.stage-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.nav-btn {
+  min-height: 50px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text-2);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: .18s ease;
+}
+.nav-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: var(--shadow-md);
+}
+.nav-btn:active { transform: translateY(0); }
+.nav-btn.prev { justify-self: start; }
+.nav-btn.next { justify-self: end; }
+.nav-btn.random {
+  min-width: 190px;
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #f59e0b, #fb923c);
+  box-shadow: 0 10px 24px rgba(245,158,11,.28);
+}
+.nav-btn.random:hover { color: #fff; border-color: transparent; filter: brightness(1.04); }
+.nav-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+.key-hint {
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1.4;
+  opacity: .55;
+}
+
+.flashcard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  animation: cardIn .42s cubic-bezier(.2,.8,.2,1);
+}
+.flashcard::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: linear-gradient(90deg, var(--blue), #7c3aed 48%, var(--green));
+}
+.flashcard.is-mastered::before { background: linear-gradient(90deg, var(--green), #34d399); }
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 30px 32px 0;
+}
+.card-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.badge.num {
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #4f7cff);
+  box-shadow: 0 6px 14px rgba(37,99,235,.24);
+}
+.badge.module { color: var(--purple); background: var(--purple-soft); }
+.badge.tag { color: var(--orange-2); background: var(--orange-soft); }
+.badge.done { color: var(--green-2); background: var(--green-soft); }
+.card-position {
+  flex: 0 0 auto;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.card-body { padding: 22px 32px 34px; }
+.question-title {
+  margin: 0 0 22px;
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+.question-title .katex { font-size: .92em; }
+.prompt-panel {
+  position: relative;
+  padding: 22px 22px 22px 24px;
+  border: 1px solid color-mix(in srgb, var(--blue) 22%, var(--line));
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--blue-soft) 85%, var(--surface)), color-mix(in srgb, var(--surface) 92%, transparent));
+  overflow: hidden;
+}
+.prompt-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, var(--blue), #7c3aed);
+}
+.panel-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: .02em;
+}
+.prompt-content {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.prompt-content > :first-child { margin-top: 0; }
+.prompt-content > :last-child { margin-bottom: 0; }
+
+.reveal-stack {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+.reveal {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.reveal[open] {
+  border-color: color-mix(in srgb, var(--blue) 30%, var(--line));
+  box-shadow: 0 10px 26px rgba(28,55,90,.07);
+}
+.reveal > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 64px;
+  padding: 13px 18px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.reveal > summary::-webkit-details-marker { display: none; }
+.reveal > summary:hover { background: var(--surface-2); }
+.reveal-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 18px;
+}
+.reveal.answer .reveal-icon { color: var(--blue); background: var(--blue-soft); }
+.reveal.followup .reveal-icon { color: var(--orange-2); background: var(--orange-soft); }
+.reveal-text { min-width: 0; flex: 1 1 auto; }
+.reveal-kicker {
+  display: block;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.reveal-title {
+  display: block;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.reveal-title .katex { font-size: .95em; }
+.reveal-action {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  color: var(--text-3);
+  background: var(--surface-3);
+  font-size: 12px;
+  font-weight: 750;
+}
+.reveal-action::after {
+  content: "⌄";
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+.reveal[open] .reveal-action { color: var(--blue); background: var(--blue-soft); }
+.reveal[open] .reveal-action::after { transform: rotate(180deg); }
+.reveal-content {
+  padding: 4px 22px 24px;
+  border-top: 1px dashed var(--line);
+  animation: revealIn .28s ease;
+}
+@keyframes revealIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal.followup .reveal-content {
+  background: color-mix(in srgb, var(--orange-soft) 30%, var(--surface));
+}
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--line-strong);
+}
+.card-footer-tip {
+  color: var(--text-3);
+  font-size: 13px;
+}
+.master-btn {
+  min-height: 58px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 14px 28px rgba(16,185,129,.28), inset 0 1px 0 rgba(255,255,255,.3);
+  font-size: 16px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.master-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 34px rgba(16,185,129,.34); filter: brightness(1.04); }
+.master-btn:active { transform: translateY(0); }
+.master-btn.is-mastered {
+  color: var(--green-2);
+  background: var(--green-soft);
+  border: 1px solid color-mix(in srgb, var(--green) 40%, var(--line));
+  box-shadow: none;
+}
+.master-btn .sub {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: .82;
+}
+
+/* 列表视图 */
+.list-view {
+  display: grid;
+  gap: 18px;
+}
+.list-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 110px;
+}
+.list-card.is-mastered { border-color: color-mix(in srgb, var(--green) 42%, var(--line)); }
+.list-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 24px 0;
+}
+.list-num {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #4f7cff);
+  font-size: 18px;
+  font-weight: 850;
+  box-shadow: 0 9px 20px rgba(37,99,235,.24);
+}
+.list-card.is-mastered .list-num { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 9px 20px rgba(16,185,129,.24); }
+.list-head-main { min-width: 0; flex: 1 1 auto; }
+.list-title {
+  margin: 8px 0 0;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.4;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+.list-card-body { padding: 18px 24px 26px; }
+.list-card .prompt-panel { margin-top: 2px; }
+.list-card .card-footer { margin-top: 18px; }
+.list-card .master-btn { min-height: 48px; font-size: 14px; border-radius: 15px; }
+
+/* 导言与结尾 */
+.extras {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+.extra-details {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+.extra-details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  cursor: pointer;
+  user-select: none;
+}
+.extra-details > summary::-webkit-details-marker { display: none; }
+.extra-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  font-size: 20px;
+  background: var(--blue-soft);
+}
+.extra-details.outro .extra-icon { background: var(--green-soft); }
+.extra-text { flex: 1 1 auto; min-width: 0; }
+.extra-text strong { display: block; font-size: 17px; }
+.extra-text span { color: var(--text-3); font-size: 12px; }
+.extra-arrow {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--text-3);
+  background: var(--surface-3);
+  transition: transform .2s ease;
+}
+.extra-details[open] .extra-arrow { transform: rotate(180deg); color: var(--blue); }
+.extra-content {
+  padding: 6px 26px 30px;
+  border-top: 1px dashed var(--line);
+}
+
+/* 空状态与加载 */
+.empty-state,
+.loading-state {
+  padding: 60px 24px;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+}
+.empty-icon { font-size: 48px; }
+.empty-state h3 { margin: 12px 0 6px; font-size: 21px; }
+.empty-state p { margin: 0 auto 18px; max-width: 520px; color: var(--text-2); }
+.loading-spinner {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 16px;
+  border: 4px solid var(--line);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-state p { margin: 0; color: var(--text-2); font-weight: 700; }
+.error-state {
+  border-color: color-mix(in srgb, var(--red) 45%, var(--line));
+  background: var(--red-soft);
+}
+.error-state pre {
+  max-width: 100%;
+  margin: 16px auto 0;
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+/* 富文本正文 */
+.rich-content {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.rich-content > :first-child { margin-top: 16px; }
+.rich-content > :last-child { margin-bottom: 0; }
+.rich-content h1,
+.rich-content h2,
+.rich-content h3,
+.rich-content h4 {
+  margin: 1.5em 0 .55em;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.rich-content h1 { font-size: 1.7em; }
+.rich-content h2 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 1.38em;
+}
+.rich-content h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .18em;
+  bottom: .18em;
+  width: 5px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--blue), #7c3aed);
+}
+.rich-content h3 { font-size: 1.17em; }
+.rich-content h4 { font-size: 1.03em; }
+.rich-content p { margin: .8em 0; }
+.rich-content strong { font-weight: 800; color: var(--text); }
+.rich-content em { color: var(--text-2); }
+.rich-content hr {
+  height: 1px;
+  margin: 2em 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+.rich-content ul,
+.rich-content ol {
+  margin: .85em 0;
+  padding-left: 1.55em;
+}
+.rich-content li { margin: .38em 0; padding-left: .2em; }
+.rich-content ul > li::marker { color: var(--blue); }
+.rich-content ol > li::marker { color: var(--blue); font-weight: 800; }
+.rich-content li > ul,
+.rich-content li > ol { margin: .35em 0; }
+.rich-content blockquote {
+  position: relative;
+  margin: 1.25em 0;
+  padding: 16px 18px 16px 20px;
+  border: 1px solid color-mix(in srgb, var(--purple) 24%, var(--line));
+  border-left: 5px solid var(--purple);
+  border-radius: 5px 16px 16px 5px;
+  color: var(--text-2);
+  background: var(--purple-soft);
+}
+.rich-content blockquote > :first-child { margin-top: 0; }
+.rich-content blockquote > :last-child { margin-bottom: 0; }
+.rich-content blockquote p { margin: .5em 0; }
+.rich-content code {
+  padding: .16em .42em;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: color-mix(in srgb, var(--blue) 78%, var(--text));
+  background: var(--surface-3);
+  font-family: var(--font-mono);
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+.rich-content pre {
+  position: relative;
+  max-width: 100%;
+  margin: 1.25em 0;
+  padding: 18px 20px;
+  overflow: auto;
+  border: 1px solid #25324a;
+  border-radius: 16px;
+  color: #dbe7f7;
+  background: linear-gradient(180deg, #111a2b, #0c1422);
+  box-shadow: 0 12px 26px rgba(15,23,42,.16);
+  line-height: 1.65;
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
+}
+.rich-content pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  font-size: 13.5px;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.rich-content a code { color: inherit; }
+.rich-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.rich-content kbd {
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 3px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: .85em;
+}
+.rich-content mark {
+  padding: .08em .3em;
+  border-radius: 5px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--orange) 35%, transparent);
+}
+
+/* 表格 */
+.iv-table-wrap {
+  position: relative;
+  max-width: 100%;
+  margin: 1.3em 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  -webkit-overflow-scrolling: touch;
+}
+.iv-table-wrap::after {
+  content: "← 左右滑动查看 →";
+  display: none;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  background: var(--surface-2);
+  font-size: 11px;
+  text-align: center;
+}
+.iv-table-wrap table,
+.rich-content table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.iv-table-wrap th,
+.iv-table-wrap td,
+.rich-content table th,
+.rich-content table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.iv-table-wrap th:last-child,
+.iv-table-wrap td:last-child,
+.rich-content table th:last-child,
+.rich-content table td:last-child { border-right: 0; }
+.iv-table-wrap tr:last-child td,
+.rich-content table tr:last-child td { border-bottom: 0; }
+.iv-table-wrap thead th,
+.rich-content table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--surface-3), color-mix(in srgb, var(--surface-3) 80%, var(--surface)));
+  font-weight: 800;
+  white-space: nowrap;
+}
+.iv-table-wrap tbody tr:nth-child(even) td,
+.rich-content table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+}
+.iv-table-wrap tbody tr:hover td,
+.rich-content table tbody tr:hover td {
+  background: color-mix(in srgb, var(--blue-soft) 65%, var(--surface));
+}
+.rich-content table:not(.iv-table-wrap table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+/* 提示框 */
+.iv-alert {
+  position: relative;
+  margin: 1.25em 0;
+  padding: 16px 18px 16px 20px;
+  border: 1px solid color-mix(in srgb, var(--blue) 26%, var(--line));
+  border-left: 5px solid var(--blue);
+  border-radius: 6px 16px 16px 6px;
+  background: var(--blue-soft);
+}
+.iv-alert > :first-child { margin-top: 0; }
+.iv-alert > :last-child { margin-bottom: 0; }
+.iv-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 850;
+  line-height: 1.5;
+}
+.iv-alert-title::before { content: "✦"; }
+.iv-alert-important {
+  border-color: color-mix(in srgb, var(--orange) 35%, var(--line));
+  border-left-color: var(--orange);
+  background: var(--orange-soft);
+}
+.iv-alert-important .iv-alert-title { color: var(--orange-2); }
+.iv-alert-important .iv-alert-title::before { content: "⚑"; }
+.iv-alert-tip {
+  border-color: color-mix(in srgb, var(--green) 34%, var(--line));
+  border-left-color: var(--green);
+  background: var(--green-soft);
+}
+.iv-alert-tip .iv-alert-title { color: var(--green-2); }
+.iv-alert-tip .iv-alert-title::before { content: "✓"; }
+.iv-alert-warning {
+  border-color: color-mix(in srgb, var(--red) 34%, var(--line));
+  border-left-color: var(--red);
+  background: var(--red-soft);
+}
+.iv-alert-warning .iv-alert-title { color: var(--red); }
+
+/* Mermaid 与公式 */
+.iv-mermaid-wrap {
+  max-width: 100%;
+  margin: 1.4em 0;
+  padding: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 90%, transparent), var(--surface));
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  -webkit-overflow-scrolling: touch;
+}
+.iv-mermaid-wrap .mermaid {
+  min-width: 560px;
+  margin: 0 auto;
+}
+.iv-mermaid-wrap svg {
+  max-width: 100%;
+  height: auto;
+}
+.katex-display {
+  max-width: 100%;
+  margin: 1.1em 0 !important;
+  padding: 8px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.katex {
+  font-size: 1.04em;
+}
+.katex-html { white-space: nowrap; }
+
+/* 浮动移动操作栏 */
+.mobile-dock {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 120;
+  display: none;
+  grid-template-columns: 1fr 1.15fr 1fr 1.15fr;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: 0 18px 50px rgba(28,55,90,.24);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+.dock-btn {
+  min-width: 0;
+  min-height: 50px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 0;
+  border-radius: 15px;
+  color: var(--text-2);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dock-btn b { font-size: 18px; line-height: 1.15; }
+.dock-btn.random { color: var(--orange-2); background: var(--orange-soft); }
+.dock-btn.master { color: #fff; background: linear-gradient(135deg, #10b981, #059669); }
+.dock-btn.master.done { color: var(--green-2); background: var(--green-soft); }
+.dock-btn:disabled { opacity: .35; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  z-index: 200;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  border-radius: 14px;
+  color: #fff;
+  background: #122033;
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+  font-weight: 750;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+html[data-theme="dark"] .toast { background: #e8eef8; color: #0b1220; }
+
+.page-footer {
+  margin-top: 34px;
+  color: var(--text-3);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* 桌面大屏 */
+@media (min-width: 1200px) {
+  .card-body { padding-left: 44px; padding-right: 44px; }
+  .card-top { padding-left: 44px; padding-right: 44px; }
+  .prompt-content { font-size: 18px; }
+}
+
+/* 平板 */
+@media (max-width: 1100px) {
+  .header-progress { display: none; }
+  .question-map { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .hero-strip { grid-template-columns: 1fr; }
+  .hero-stats { justify-content: flex-start; }
+}
+
+/* 手机 */
+@media (max-width: 760px) {
+  :root { --header-h: 112px; }
+  body { font-size: 15px; }
+  .app-header { padding: 9px 12px 10px; }
+  .header-inner { flex-wrap: wrap; gap: 8px; }
+  .brand { flex: 1 1 calc(100% - 54px); gap: 9px; }
+  .brand-logo { width: 38px; height: 38px; border-radius: 13px; font-size: 19px; }
+  .brand-title { font-size: 14px; }
+  .brand-subtitle { display: none; }
+  .header-actions {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 7px;
+  }
+  .segmented { min-width: 0; }
+  .segmented button { flex: 1 1 50%; padding: 7px 6px; font-size: 12px; }
+  .mode-btn { padding: 0 9px; }
+  .mode-btn .mode-label { display: none; }
+  .icon-btn { width: 40px; height: 40px; }
+  .page-shell { padding: 14px 12px 118px; }
+  .hero-strip { padding: 17px 16px; border-radius: 20px; gap: 14px; }
+  .hero-title { font-size: 21px; }
+  .hero-desc { font-size: 13px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .stat-card { min-width: 0; padding: 10px 6px; border-radius: 13px; }
+  .stat-card strong { font-size: 19px; }
+  .toolbar { padding: 10px; gap: 9px; border-radius: 18px; }
+  .search-box { flex-basis: 100%; }
+  .search-box input { height: 44px; font-size: 16px; }
+  .filter-scroll { flex-basis: 100%; }
+  .result-count { display: none; }
+  .map-panel { padding: 12px 10px 13px; border-radius: 18px; }
+  .map-head { align-items: flex-start; }
+  .map-legend { gap: 8px; }
+  .legend-item:nth-child(1) { display: none; }
+  .question-map { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+  .map-pill { height: 32px; border-radius: 10px; font-size: 11px; }
+  .map-pill.current { transform: translateY(-2px) scale(1.08); }
+  .stage-nav { display: none; }
+  .flashcard { border-radius: 24px; }
+  .card-top { padding: 24px 17px 0; gap: 10px; }
+  .card-position { font-size: 11px; }
+  .card-body { padding: 18px 15px 24px; }
+  .question-title { font-size: 23px; margin-bottom: 17px; }
+  .prompt-panel { padding: 18px 16px 18px 18px; border-radius: 18px; }
+  .prompt-content { font-size: 15.5px; line-height: 1.8; }
+  .reveal { border-radius: 17px; }
+  .reveal > summary { min-height: 60px; padding: 11px 12px; gap: 10px; }
+  .reveal-icon { width: 34px; height: 34px; border-radius: 11px; font-size: 16px; }
+  .reveal-title { font-size: 14.5px; }
+  .reveal-action { padding: 6px 8px; font-size: 0; gap: 0; }
+  .reveal-action::after { font-size: 16px; }
+  .reveal-content { padding: 4px 14px 18px; }
+  .card-footer { flex-direction: column; align-items: stretch; }
+  .card-footer-tip { text-align: center; }
+  .master-btn { width: 100%; min-height: 56px; }
+  .list-card { border-radius: 20px; }
+  .list-card-head { padding: 17px 15px 0; gap: 11px; }
+  .list-num { width: 44px; height: 44px; border-radius: 14px; font-size: 15px; }
+  .list-card-body { padding: 14px 13px 20px; }
+  .list-title { font-size: 19px; }
+  .badge { font-size: 11px; padding: 3px 9px; }
+  .extra-details { border-radius: 19px; }
+  .extra-details > summary { padding: 14px; gap: 10px; }
+  .extra-content { padding: 4px 14px 20px; }
+  .iv-table-wrap::after { display: block; }
+  .rich-content { font-size: 15px; }
+  .rich-content pre { padding: 15px 14px; border-radius: 14px; }
+  .rich-content pre code { font-size: 12.5px; }
+  .iv-table-wrap table,
+  .rich-content table { min-width: 560px; font-size: 13px; }
+  .iv-table-wrap th,
+  .iv-table-wrap td,
+  .rich-content table th,
+  .rich-content table td { padding: 10px 11px; }
+  .iv-mermaid-wrap { padding: 12px; border-radius: 15px; }
+  .iv-mermaid-wrap .mermaid { min-width: 500px; }
+  .mobile-dock { display: grid; }
+  .toast { bottom: 92px; }
+}
+
+@media (max-width: 390px) {
+  .brand-title { font-size: 13px; }
+  .mode-btn { padding: 0 7px; }
+  .question-map { gap: 4px; }
+  .map-pill { height: 30px; border-radius: 9px; }
+  .hero-title { font-size: 19px; }
+  .question-title { font-size: 21px; }
+  .card-badges { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media print {
+  .app-header, .toolbar, .map-panel, .stage-nav, .mobile-dock, .card-footer, .extras { display: none !important; }
+  body { background: #fff; }
+  .page-shell { padding: 0; }
+  .flashcard, .list-card { box-shadow: none; break-inside: avoid; }
+  .reveal-content { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">🗂️</div>
+      <div class="brand-text">
+        <h1 class="brand-title">2026 AI 岗位高频面试 20 题</h1>
+        <div class="brand-subtitle">60+ 深水区连环追问 · 冲刺牌组闯关手册</div>
+      </div>
+    </div>
+
+    <div class="header-progress" aria-live="polite">
+      <div class="progress-meta">
+        <span>闯关进度</span>
+        <strong id="progressText">0 / 20</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progressTrack">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="segmented" role="tablist" aria-label="视图模式">
+        <button type="button" id="focusViewBtn" class="active" role="tab" aria-selected="true">🗂️ 单卡闯关</button>
+        <button type="button" id="listViewBtn" role="tab" aria-selected="false">📋 全景题库</button>
+      </div>
+      <button type="button" class="pill-btn mode-btn" id="selfTestBtn" aria-pressed="false" title="刷题自测模式">
+        <span aria-hidden="true">🧠</span>
+        <span class="mode-label">自测模式</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="切换深色模式" title="切换深色模式">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="page-shell">
+  <section class="hero-strip" aria-label="手册概览">
+    <div>
+      <span class="hero-kicker">⚡ 2026 INTERVIEW SPRINT</span>
+      <h2 class="hero-title">把 20 道王牌题，练成你的肌肉记忆</h2>
+      <p class="hero-desc">先独立作答，再翻开答案；逐个击破连环追问，拿下一题就点亮一颗胶囊。</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card blue"><strong id="statQuestions">20</strong><span>核心大题</span></div>
+      <div class="stat-card orange"><strong id="statFollowups">60+</strong><span>深水追问</span></div>
+      <div class="stat-card green"><strong id="statMastered">0</strong><span>已拿下</span></div>
+    </div>
+  </section>
+
+  <section class="toolbar" aria-label="搜索与筛选">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input type="search" id="searchInput" placeholder="搜索题目、关键词、公式或追问…" autocomplete="off" spellcheck="false" aria-label="搜索题库">
+      <button type="button" class="clear-search" id="clearSearchBtn" aria-label="清空搜索" hidden>✕</button>
+    </div>
+    <div class="filter-scroll" id="filterBar" role="tablist" aria-label="模块筛选"></div>
+    <div class="result-count" id="resultCount">20 题</div>
+  </section>
+
+  <section class="map-panel" id="mapPanel" aria-label="题号迷你地图">
+    <div class="map-head">
+      <div class="map-title"><span>🧭</span><span>20 题闯关地图</span></div>
+      <div class="map-legend">
+        <span class="legend-item"><i class="legend-dot"></i>待攻克</span>
+        <span class="legend-item"><i class="legend-dot green"></i>已掌握</span>
+        <span class="legend-item"><i class="legend-dot blue"></i>当前题</span>
+      </div>
+    </div>
+    <div class="question-map" id="questionMap"></div>
+  </section>
+
+  <section id="focusView" class="stage-wrap" aria-live="polite">
+    <div class="stage-nav">
+      <button type="button" class="nav-btn prev" id="prevBtn"><span>←</span><span>上一题</span><span class="key-hint">←</span></button>
+      <button type="button" class="nav-btn random" id="randomBtn"><span>🎲</span><span>随机抽一题突击</span></button>
+      <button type="button" class="nav-btn next" id="nextBtn"><span>下一题</span><span>→</span><span class="key-hint">→</span></button>
+    </div>
+    <div id="focusStage"></div>
+  </section>
+
+  <section id="listView" class="list-view" hidden></section>
+
+  <section class="extras" aria-label="导言与备考建议">
+    <details class="extra-details intro" id="introDetails">
+      <summary>
+        <span class="extra-icon" aria-hidden="true">🗺️</span>
+        <span class="extra-text">
+          <strong>导言 &amp; 全景知识图谱</strong>
+          <span>先建立全局认知，再进入单题深挖</span>
+        </span>
+        <span class="extra-arrow" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="extra-content rich-content" id="introContent"></div>
+    </details>
+
+    <details class="extra-details outro" id="outroDetails">
+      <summary>
+        <span class="extra-icon" aria-hidden="true">🚀</span>
+        <span class="extra-text">
+          <strong>备考建议 &amp; 冲刺策略</strong>
+          <span>最后阶段的复习节奏与临场表达建议</span>
+        </span>
+        <span class="extra-arrow" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="extra-content rich-content" id="outroContent"></div>
+    </details>
+  </section>
+
+  <footer class="page-footer">2026 AI 岗位高频面试冲刺牌组 · 进度自动保存在当前浏览器</footer>
+</main>
+
+<nav class="mobile-dock" id="mobileDock" aria-label="移动端快捷操作">
+  <button type="button" class="dock-btn" id="dockPrev"><b>←</b><span>上一题</span></button>
+  <button type="button" class="dock-btn random" id="dockRandom"><b>🎲</b><span>随机突击</span></button>
+  <button type="button" class="dock-btn" id="dockNext"><b>→</b><span>下一题</span></button>
+  <button type="button" class="dock-btn master" id="dockMaster"><b>✅</b><span>已拿下</span></button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="core-engine.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'ai-interview-sprint-ui-v1';
+  const state = {
+    data: null,
+    questions: [],
+    modules: [],
+    mastered: {},
+    view: 'focus',
+    selfTest: false,
+    filter: 'all',
+    query: '',
+    current: 1,
+    theme: 'light'
+  };
+
+  const $ = (selector) => document.querySelector(selector);
+  const els = {
+    focusView: $('#focusView'),
+    listView: $('#listView'),
+    focusStage: $('#focusStage'),
+    questionMap: $('#questionMap'),
+    mapPanel: $('#mapPanel'),
+    filterBar: $('#filterBar'),
+    searchInput: $('#searchInput'),
+    clearSearchBtn: $('#clearSearchBtn'),
+    resultCount: $('#resultCount'),
+    progressText: $('#progressText'),
+    progressBar: $('#progressBar'),
+    progressTrack: $('#progressTrack'),
+    statQuestions: $('#statQuestions'),
+    statFollowups: $('#statFollowups'),
+    statMastered: $('#statMastered'),
+    selfTestBtn: $('#selfTestBtn'),
+    themeBtn: $('#themeBtn'),
+    focusViewBtn: $('#focusViewBtn'),
+    listViewBtn: $('#listViewBtn'),
+    prevBtn: $('#prevBtn'),
+    nextBtn: $('#nextBtn'),
+    randomBtn: $('#randomBtn'),
+    dockPrev: $('#dockPrev'),
+    dockNext: $('#dockNext'),
+    dockRandom: $('#dockRandom'),
+    dockMaster: $('#dockMaster'),
+    mobileDock: $('#mobileDock'),
+    introDetails: $('#introDetails'),
+    outroDetails: $('#outroDetails'),
+    introContent: $('#introContent'),
+    outroContent: $('#outroContent'),
+    toast: $('#toast')
+  };
+
+  let toastTimer = 0;
+  let searchFrame = 0;
+  let renderToken = 0;
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeStorageGet() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch (_) { return {}; }
+  }
+
+  function safeStorageSet() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        view: state.view,
+        selfTest: state.selfTest,
+        current: state.current,
+        theme: state.theme
+      }));
+    } catch (_) {}
+  }
+
+  function showToast(message) {
+    clearTimeout(toastTimer);
+    els.toast.textContent = message;
+    els.toast.classList.add('show');
+    toastTimer = setTimeout(() => els.toast.classList.remove('show'), 1900);
+  }
+
+  function isDark() {
+    return document.documentElement.dataset.theme === 'dark';
+  }
+
+  function getFiltered() {
+    const query = state.query.trim().toLowerCase();
+    return state.questions.filter((q) => {
+      let moduleMatch = true;
+      if (state.filter === 'unmastered') moduleMatch = !state.mastered[q.num];
+      else if (state.filter !== 'all') moduleMatch = q.modId === state.filter;
+      const queryMatch = !query || q.searchText.includes(query);
+      return moduleMatch && queryMatch;
+    });
+  }
+
+  function getQuestion(num) {
+    return state.questions.find((q) => q.num === Number(num));
+  }
+
+  function ensureCurrentInFiltered() {
+    const filtered = getFiltered();
+    if (!filtered.length) return;
+    if (!filtered.some((q) => q.num === state.current)) {
+      state.current = filtered[0].num;
+      safeStorageSet();
+    }
+  }
+
+  function masteredCount() {
+    return state.questions.reduce((count, q) => count + (state.mastered[q.num] ? 1 : 0), 0);
+  }
+
+  function updateProgress() {
+    const total = state.questions.length || 20;
+    const done = masteredCount();
+    const percent = total ? done / total * 100 : 0;
+    els.progressText.textContent = `${done} / ${total}`;
+    els.progressBar.style.width = `${percent}%`;
+    els.progressTrack.setAttribute('aria-valuenow', String(done));
+    els.progressTrack.setAttribute('aria-valuemax', String(total));
+    els.statMastered.textContent = String(done);
+    els.statQuestions.textContent = String(total);
+    els.statFollowups.textContent = String(state.questions.reduce((sum, q) => sum + (q.followups?.length || 0), 0));
+  }
+
+  function updateModeButtons() {
+    els.focusViewBtn.classList.toggle('active', state.view === 'focus');
+    els.focusViewBtn.setAttribute('aria-selected', String(state.view === 'focus'));
+    els.listViewBtn.classList.toggle('active', state.view === 'list');
+    els.listViewBtn.setAttribute('aria-selected', String(state.view === 'list'));
+    els.selfTestBtn.classList.toggle('active', state.selfTest);
+    els.selfTestBtn.setAttribute('aria-pressed', String(state.selfTest));
+    els.focusView.hidden = state.view !== 'focus';
+    els.listView.hidden = state.view !== 'list';
+    els.mapPanel.hidden = state.view !== 'focus';
+    els.mobileDock.hidden = state.view !== 'focus';
+  }
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = state.theme;
+    els.themeBtn.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    els.themeBtn.title = state.theme === 'dark' ? '切换浅色模式' : '切换深色模式';
+    els.themeBtn.setAttribute('aria-label', els.themeBtn.title);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0b1220' : '#f0f4f8');
+  }
+
+  function buildFilters() {
+    const options = [
+      { id: 'all', label: '全部题目' },
+      ...state.modules.map((m) => ({ id: m.id, label: `${m.shortName} · ${m.desc}` })),
+      { id: 'unmastered', label: '🎯 仅未掌握' }
+    ];
+    els.filterBar.innerHTML = options.map((option) => `
+      <button type="button" class="filter-chip${option.id === state.filter ? ' active' : ''}"
+        data-filter="${escapeHtml(option.id)}" role="tab"
+        aria-selected="${option.id === state.filter}">${escapeHtml(option.label)}</button>
+    `).join('');
+  }
+
+  function updateFilterUI() {
+    els.filterBar.querySelectorAll('.filter-chip').forEach((button) => {
+      const active = button.dataset.filter === state.filter;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-selected', String(active));
+    });
+    const count = getFiltered().length;
+    els.resultCount.textContent = `${count} 题`;
+    els.clearSearchBtn.hidden = !state.query;
+  }
+
+  function renderMap() {
+    const filteredNums = new Set(getFiltered().map((q) => q.num));
+    els.questionMap.innerHTML = state.questions.map((q) => {
+      const classes = ['map-pill'];
+      if (state.mastered[q.num]) classes.push('mastered');
+      if (q.num === state.current) classes.push('current');
+      if (!filteredNums.has(q.num)) classes.push('filtered-out');
+      const status = state.mastered[q.num] ? '已掌握' : '未掌握';
+      return `<button type="button" class="${classes.join(' ')}" data-num="${q.num}"
+        aria-label="第 ${q.num} 题，${status}${q.num === state.current ? '，当前题' : ''}"
+        title="第 ${q.num} 题 · ${escapeHtml(q.cleanTitle)}">${q.numPad}</button>`;
+    }).join('');
+  }
+
+  function followupDetailsHtml(fu, q, context) {
+    const open = state.selfTest ? '' : ' open';
+    return `
+      <details class="reveal followup"${open}>
+        <summary>
+          <span class="reveal-icon" aria-hidden="true">🔥</span>
+          <span class="reveal-text">
+            <span class="reveal-kicker">连环追问 ${String(fu.index).padStart(2, '0')}</span>
+            <span class="reveal-title">${fu.titleHtml || escapeHtml(fu.title)}</span>
+          </span>
+          <span class="reveal-action">揭晓解析</span>
+        </summary>
+        <div class="reveal-content rich-content">${fu.bodyHtml || ''}</div>
+      </details>
+    `;
+  }
+
+  function answerDetailsHtml(q) {
+    const open = state.selfTest ? '' : ' open';
+    return `
+      <details class="reveal answer"${open}>
+        <summary>
+          <span class="reveal-icon" aria-hidden="true">💡</span>
+          <span class="reveal-text">
+            <span class="reveal-kicker">满分标准回答</span>
+            <span class="reveal-title">先组织你的回答，再点击翻牌对照</span>
+          </span>
+          <span class="reveal-action">揭晓答案</span>
+        </summary>
+        <div class="reveal-content rich-content">${q.answerHtml || ''}</div>
+      </details>
+    `;
+  }
+
+  function masterButtonHtml(q, focusMode) {
+    const done = !!state.mastered[q.num];
+    return `
+      <button type="button" class="master-btn${done ? ' is-mastered' : ''}" data-master="${q.num}"
+        aria-pressed="${done}">
+        <span>${done ? '🏆' : '✅'}</span>
+        <span>${done ? '本题已拿下' : '标记本题已拿下'}</span>
+        ${focusMode && !done ? '<span class="sub">并自动跳下一题</span>' : ''}
+      </button>
+    `;
+  }
+
+  function focusCardHtml(q) {
+    const filtered = getFiltered();
+    const index = filtered.findIndex((item) => item.num === q.num);
+    const position = index >= 0 ? `${index + 1} / ${filtered.length}` : '当前筛选外';
+    const done = !!state.mastered[q.num];
+    const followups = q.followups || [];
+    return `
+      <article class="flashcard${done ? ' is-mastered' : ''}" id="focus-card" data-num="${q.num}">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge num">Q${q.numPad}</span>
+            <span class="badge module">${escapeHtml(q.modShort)} · ${escapeHtml(q.modDesc)}</span>
+            <span class="badge tag">${escapeHtml(q.tag)}</span>
+            ${done ? '<span class="badge done">✓ 已掌握</span>' : ''}
+          </div>
+          <div class="card-position">${position}</div>
+        </div>
+        <div class="card-body">
+          <h2 class="question-title">${q.titleHtml || escapeHtml(q.cleanTitle)}</h2>
+          <section class="prompt-panel">
+            <div class="panel-label"><span>🎯</span><span>面试官主问题</span></div>
+            <div class="prompt-content rich-content">${q.promptHtml || ''}</div>
+          </section>
+          <div class="reveal-stack">
+            ${answerDetailsHtml(q)}
+            ${followups.map((fu) => followupDetailsHtml(fu, q, 'focus')).join('')}
+          </div>
+          <div class="card-footer">
+            <div class="card-footer-tip">${state.selfTest ? '🧠 自测中：先思考，再逐张翻牌。' : '📖 畅读模式：所有答案与追问解析已展开。'}</div>
+            ${masterButtonHtml(q, true)}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function listCardHtml(q) {
+    const done = !!state.mastered[q.num];
+    return `
+      <article class="list-card${done ? ' is-mastered' : ''}" id="question-${q.num}" data-num="${q.num}">
+        <div class="list-card-head">
+          <div class="list-num">${q.numPad}</div>
+          <div class="list-head-main">
+            <div class="card-badges">
+              <span class="badge module">${escapeHtml(q.modShort)} · ${escapeHtml(q.modDesc)}</span>
+              <span class="badge tag">${escapeHtml(q.tag)}</span>
+              ${done ? '<span class="badge done">✓ 已掌握</span>' : ''}
+            </div>
+            <h2 class="list-title">${q.titleHtml || escapeHtml(q.cleanTitle)}</h2>
+          </div>
+        </div>
+        <div class="list-card-body">
+          <section class="prompt-panel">
+            <div class="panel-label"><span>🎯</span><span>面试官主问题</span></div>
+            <div class="prompt-content rich-content">${q.promptHtml || ''}</div>
+          </section>
+          <div class="reveal-stack">
+            ${answerDetailsHtml(q)}
+            ${(q.followups || []).map((fu) => followupDetailsHtml(fu, q, 'list')).join('')}
+          </div>
+          <div class="card-footer">
+            <div class="card-footer-tip">${(q.followups || []).length} 道连环追问</div>
+            ${masterButtonHtml(q, false)}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function emptyHtml() {
+    const hasQuery = !!state.query.trim();
+    return `
+      <div class="empty-state">
+        <div class="empty-icon">${hasQuery ? '🔎' : '🎉'}</div>
+        <h3>${hasQuery ? '没有找到匹配的题目' : '当前筛选下没有待攻克题目'}</h3>
+        <p>${hasQuery ? '试试更短的关键词，或清空搜索条件。' : '全部题目都已拿下，可以切回「全部题目」继续复习。'}</p>
+        <button type="button" class="pill-btn mode-btn" data-reset-filters>重置筛选</button>
+      </div>
+    `;
+  }
+
+  async function renderMermaid() {
+    if (!window.InterviewEngine || typeof window.InterviewEngine.renderMermaid !== 'function') return;
+    try {
+      await window.InterviewEngine.renderMermaid(isDark() ? 'dark' : 'default');
+    } catch (error) {
+      console.error('Mermaid render failed:', error);
+    }
+  }
+
+  async function renderMain() {
+    const token = ++renderToken;
+    ensureCurrentInFiltered();
+    updateModeButtons();
+    updateFilterUI();
+    updateProgress();
+    renderMap();
+
+    const filtered = getFiltered();
+    if (state.view === 'focus') {
+      const q = getQuestion(state.current);
+      els.focusStage.innerHTML = filtered.length && q ? focusCardHtml(q) : emptyHtml();
+      const index = filtered.findIndex((item) => item.num === state.current);
+      const disableNav = filtered.length < 2;
+      [els.prevBtn, els.nextBtn, els.randomBtn, els.dockPrev, els.dockNext, els.dockRandom].forEach((button) => {
+        button.disabled = disableNav;
+      });
+      const current = q && state.mastered[q.num];
+      els.dockMaster.classList.toggle('done', !!current);
+      els.dockMaster.innerHTML = current ? '<b>🏆</b><span>已拿下</span>' : '<b>✅</b><span>拿下</span>';
+      els.dockMaster.disabled = !q || !filtered.length;
+      if (index < 0) els.dockMaster.disabled = true;
+    } else {
+      els.listView.innerHTML = filtered.length ? filtered.map(listCardHtml).join('') : emptyHtml();
+    }
+
+    if (token !== renderToken) return;
+    await renderMermaid();
+  }
+
+  function updateNavButtons() {
+    const filtered = getFiltered();
+    const disabled = filtered.length < 2;
+    [els.prevBtn, els.nextBtn, els.randomBtn, els.dockPrev, els.dockNext, els.dockRandom].forEach((button) => {
+      button.disabled = disabled;
+    });
+  }
+
+  function goToQuestion(num, options = {}) {
+    const q = getQuestion(num);
+    if (!q) return;
+    const filtered = getFiltered();
+    if (!filtered.some((item) => item.num === q.num)) {
+      if (options.force) {
+        state.filter = 'all';
+        state.query = '';
+        els.searchInput.value = '';
+        buildFilters();
+        showToast(`已切换到全部题目并打开第 ${q.num} 题`);
+      } else {
+        return;
+      }
+    }
+    state.current = q.num;
+    safeStorageSet();
+    renderMain();
+    if (options.scroll !== false) {
+      const target = state.view === 'focus' ? els.mapPanel : document.getElementById(`question-${q.num}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function step(direction) {
+    const filtered = getFiltered();
+    if (!filtered.length) return;
+    let index = filtered.findIndex((q) => q.num === state.current);
+    if (index < 0) index = 0;
+    const nextIndex = (index + direction + filtered.length) % filtered.length;
+    goToQuestion(filtered[nextIndex].num);
+  }
+
+  function randomQuestion() {
+    const filtered = getFiltered();
+    if (!filtered.length) return;
+    let candidates = filtered.filter((q) => q.num !== state.current);
+    if (!candidates.length) candidates = filtered;
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    goToQuestion(picked.num);
+    showToast(`🎲 突击抽查：第 ${picked.num} 题`);
+  }
+
+  function toggleMastered(num, fromDock) {
+    if (!window.InterviewEngine || typeof window.InterviewEngine.toggleMastered !== 'function') return;
+    const wasDone = !!state.mastered[num];
+    const nowDone = window.InterviewEngine.toggleMastered(num);
+    state.mastered = window.InterviewEngine.getMastered() || {};
+    updateProgress();
+
+    if (nowDone && !wasDone && state.view === 'focus' && !fromDock) {
+      showToast(`🎉 第 ${num} 题已拿下，继续冲！`);
+      const filteredBefore = getFiltered();
+      const currentIndex = filteredBefore.findIndex((q) => q.num === num);
+      let next = null;
+      if (filteredBefore.length > 1) {
+        next = filteredBefore[(currentIndex + 1) % filteredBefore.length];
+      } else {
+        const all = state.questions;
+        const allIndex = all.findIndex((q) => q.num === num);
+        next = all[(allIndex + 1) % all.length];
+      }
+      if (next && next.num !== num) {
+        setTimeout(() => goToQuestion(next.num), 260);
+        return;
+      }
+    }
+
+    if (state.view === 'focus') {
+      renderMain();
+    } else {
+      const card = document.getElementById(`question-${num}`);
+      if (card) {
+        const button = card.querySelector('[data-master]');
+        card.classList.toggle('is-mastered', nowDone);
+        if (button) {
+          button.classList.toggle('is-mastered', nowDone);
+          button.setAttribute('aria-pressed', String(nowDone));
+          button.innerHTML = `<span>${nowDone ? '🏆' : '✅'}</span><span>${nowDone ? '本题已拿下' : '标记本题已拿下'}</span>`;
+        }
+        const badges = card.querySelector('.card-badges');
+        const existing = badges && badges.querySelector('.badge.done');
+        if (nowDone && badges && !existing) {
+          badges.insertAdjacentHTML('beforeend', '<span class="badge done">✓ 已掌握</span>');
+        } else if (!nowDone && existing) existing.remove();
+        const numBadge = card.querySelector('.list-num');
+        if (numBadge) numBadge.textContent = String(num).padStart(2, '0');
+      }
+      updateFilterUI();
+      renderMap();
+    }
+
+    showToast(nowDone ? `🏆 第 ${num} 题已标记为掌握` : `第 ${num} 题已恢复为待攻克`);
+  }
+
+  function setView(view) {
+    if (state.view === view) return;
+    state.view = view;
+    safeStorageSet();
+    renderMain();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setSelfTest(enabled) {
+    state.selfTest = enabled;
+    safeStorageSet();
+    renderMain();
+    showToast(enabled ? '🧠 自测模式开启：答案默认收起' : '📖 畅读模式：答案全部展开');
+  }
+
+  function resetFilters() {
+    state.filter = 'all';
+    state.query = '';
+    els.searchInput.value = '';
+    buildFilters();
+    renderMain();
+  }
+
+  function bindEvents() {
+    els.focusViewBtn.addEventListener('click', () => setView('focus'));
+    els.listViewBtn.addEventListener('click', () => setView('list'));
+    els.selfTestBtn.addEventListener('click', () => setSelfTest(!state.selfTest));
+
+    els.themeBtn.addEventListener('click', async () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      safeStorageSet();
+      await renderMain();
+      await renderExtras();
+    });
+
+    els.searchInput.addEventListener('input', () => {
+      cancelAnimationFrame(searchFrame);
+      searchFrame = requestAnimationFrame(() => {
+        state.query = els.searchInput.value;
+        ensureCurrentInFiltered();
+        renderMain();
+      });
+    });
+
+    els.clearSearchBtn.addEventListener('click', () => {
+      els.searchInput.value = '';
+      state.query = '';
+      els.searchInput.focus();
+      renderMain();
+    });
+
+    els.filterBar.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-filter]');
+      if (!button) return;
+      state.filter = button.dataset.filter;
+      ensureCurrentInFiltered();
+      renderMain();
+    });
+
+    els.questionMap.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-num]');
+      if (!button) return;
+      goToQuestion(Number(button.dataset.num), { force: true });
+    });
+
+    els.prevBtn.addEventListener('click', () => step(-1));
+    els.nextBtn.addEventListener('click', () => step(1));
+    els.randomBtn.addEventListener('click', randomQuestion);
+    els.dockPrev.addEventListener('click', () => step(-1));
+    els.dockNext.addEventListener('click', () => step(1));
+    els.dockRandom.addEventListener('click', randomQuestion);
+    els.dockMaster.addEventListener('click', () => {
+      if (state.current) toggleMastered(state.current, true);
+    });
+
+    document.addEventListener('click', (event) => {
+      const master = event.target.closest('[data-master]');
+      if (master) {
+        toggleMastered(Number(master.dataset.master), false);
+        return;
+      }
+      const reset = event.target.closest('[data-reset-filters]');
+      if (reset) resetFilters();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (state.view !== 'focus') return;
+      const target = event.target;
+      const editable = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+      if (editable || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        step(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(1);
+      } else if (event.key.toLowerCase() === 'r') {
+        event.preventDefault();
+        randomQuestion();
+      }
+    });
+
+    const lazyMermaid = () => setTimeout(renderMermaid, 80);
+    els.introDetails.addEventListener('toggle', () => {
+      if (els.introDetails.open) lazyMermaid();
+    });
+    els.outroDetails.addEventListener('toggle', () => {
+      if (els.outroDetails.open) lazyMermaid();
+    });
+  }
+
+  async function renderExtras() {
+    if (!state.data) return;
+    els.introContent.innerHTML = state.data.introHtml || '';
+    els.outroContent.innerHTML = state.data.outroHtml || '';
+    await renderMermaid();
+  }
+
+  function renderError(error) {
+    const message = error && error.stack ? error.stack : String(error);
+    els.focusStage.innerHTML = `
+      <div class="empty-state error-state">
+        <div class="empty-icon">⚠️</div>
+        <h3>题库数据引擎加载失败</h3>
+        <p>请确认 <code>data.js</code> 与 <code>core-engine.js</code> 与本页面位于同一目录，并通过本地服务器或浏览器打开。</p>
+        <pre>${escapeHtml(message)}</pre>
+      </div>
+    `;
+    els.listView.innerHTML = els.focusStage.innerHTML;
+  }
+
+  async function init() {
+    const saved = safeStorageGet();
+    if (saved.theme === 'dark' || saved.theme === 'light') state.theme = saved.theme;
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) state.theme = 'dark';
+    if (saved.view === 'list' || saved.view === 'focus') state.view = saved.view;
+    if (typeof saved.selfTest === 'boolean') state.selfTest = saved.selfTest;
+    if (saved.current) state.current = Number(saved.current);
+
+    applyTheme();
+    els.focusStage.innerHTML = `
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>正在洗牌并装载 20 张冲刺卡…</p>
+      </div>
+    `;
+    bindEvents();
+
+    try {
+      if (!window.InterviewEngine || typeof window.InterviewEngine.init !== 'function') {
+        throw new Error('window.InterviewEngine 未定义，请检查 core-engine.js 是否成功加载。');
+      }
+      const data = await window.InterviewEngine.init();
+      state.data = data;
+      state.modules = Array.isArray(data.modules) ? data.modules : [];
+      state.questions = Array.isArray(data.questions) ? data.questions : [];
+      state.mastered = window.InterviewEngine.getMastered() || {};
+
+      if (!state.questions.length) throw new Error('数据引擎没有返回任何题目。');
+      if (!getQuestion(state.current)) state.current = state.questions[0].num;
+
+      buildFilters();
+      await renderMain();
+      await renderExtras();
+    } catch (error) {
+      console.error(error);
+      renderError(error);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
