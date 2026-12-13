@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>2026 AI 岗位高频面试 20 题与连环追问详解</title>
+  <meta name="description" content="2026最新AI大模型算法、AI Infra推理系统、强化学习后训练与Agent应用架构高频面试20大核心母题及60+深水区连环追问详解手册" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- KaTeX CSS (Cloudflare CDN + BootCDN fallback) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"
+        onerror="this.onerror=null;this.href='https://unpkg.com/katex@0.16.9/dist/katex.min.css';" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-code: #0f172a;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --header-h: 60px;
+      --sidebar-w: 290px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elevated: #111827;
+      --bg-subtle: #1e293b;
+      --bg-code: #020617;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.32);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15.5px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      max-width: 1420px;
+      margin: 0 auto;
+      min-height: calc(100vh - var(--header-h));
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      background: var(--bg-elevated);
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      padding: 16px 12px 40px;
+    }
+
+    .progress-box {
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+    .progress-track {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .toc-group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 10px 8px 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.35;
+      margin-bottom: 2px;
+      transition: background 0.12s, color 0.12s;
+    }
+    .toc-item:hover { background: var(--bg-subtle); color: var(--accent); }
+    .toc-item.done .toc-num {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: transparent;
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 28px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 28px 90px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Hero & Toolbar */
+    .hero {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      line-height: 1.35;
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    /* Module Header */
+    .module-banner {
+      margin: 28px 0 16px;
+      padding: 12px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 10px 10px 0;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      scroll-margin-top: calc(var(--header-h) + 14px);
+    }
+    .q-card.mastered {
+      border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+    }
+
+    .q-card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: color-mix(in srgb, var(--bg-subtle) 45%, var(--bg-elevated));
+    }
+
+    .q-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .q-mod-tag {
+      font-size: 12px;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .master-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .master-btn.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 40%, transparent);
+    }
+
+    .q-card-body {
+      padding: 18px 22px 22px;
+    }
+
+    /* Prompt Box */
+    .prompt-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .prompt-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .prompt-box blockquote {
+      margin: 0;
+      padding: 0;
+      border: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .prompt-box p:last-child { margin-bottom: 0; }
+
+    /* Collapsible Answer / Follow-up Details */
+    details.answer-panel {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 16px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    details.answer-panel > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14.5px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+    details.answer-panel > summary::-webkit-details-marker { display: none; }
+    details.answer-panel > summary::after {
+      content: "展开 ▾";
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    details.answer-panel[open] > summary::after {
+      content: "收起 ▴";
+      color: var(--text-muted);
+    }
+    details.answer-panel[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-content {
+      padding: 16px 18px;
+    }
+
+    .followup-section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--warn);
+      margin: 20px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    details.followup-panel {
+      border-color: color-mix(in srgb, var(--warn) 30%, var(--border));
+      margin-bottom: 12px;
+    }
+    details.followup-panel > summary {
+      background: color-mix(in srgb, var(--warn-soft) 55%, var(--bg-subtle));
+      line-height: 1.5;
+    }
+
+    /* Rich Markdown Elements */
+    .md-prose h2, .md-prose h3, .md-prose h4 {
+      margin-top: 1.2em;
+      margin-bottom: 0.5em;
+      line-height: 1.4;
+    }
+    .md-prose p { margin: 0 0 12px; }
+    .md-prose ul, .md-prose ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+    .md-prose li { margin-bottom: 6px; }
+    .md-prose li > ul, .md-prose li > ol { margin-top: 6px; margin-bottom: 6px; }
+    .md-prose strong { color: var(--text); font-weight: 700; }
+
+    .md-prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 1.5px 5.5px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+
+    .md-prose pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+    .md-prose pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .md-prose blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--bg-subtle);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+    }
+
+    /* GitHub Alerts */
+    .gh-alert {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .gh-alert-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gh-alert.important { border-left-color: var(--purple); background: var(--purple-soft); }
+    .gh-alert.important .gh-alert-title { color: var(--purple); }
+    .gh-alert.tip { border-left-color: var(--success); background: var(--success-soft); }
+    .gh-alert.tip .gh-alert-title { color: var(--success); }
+    .gh-alert.warning { border-left-color: var(--warn); background: var(--warn-soft); }
+    .gh-alert.warning .gh-alert-title { color: var(--warn); }
+
+    /* Responsive Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 540px;
+    }
+    th, td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Math & Mermaid Overflow Safety on Phones */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 6px 2px;
+      margin: 10px 0 !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mermaid-wrap {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 14px 0;
+      overflow-x: auto;
+      text-align: center;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Intro / Outro blocks */
+    .extra-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Mobile Floating Buttons & Drawer */
+    .fab-group {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fab {
+      height: 44px;
+      padding: 0 15px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .fab-top {
+      display: inline-flex;
+      width: 44px;
+      padding: 0;
+    }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 140;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100vh;
+        z-index: 150;
+        transform: translateX(-105%);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.open { display: block; }
+      .fab-toc { display: inline-flex; background: var(--accent); color: #fff; border-color: var(--accent); }
+      .main { padding: 14px 12px 92px; }
+      .hero { padding: 16px; }
+      .hero h1 { font-size: 19px; }
+      .q-card-header { padding: 14px 15px; }
+      .q-title { font-size: 16px; }
+      .q-card-body { padding: 14px 15px 18px; }
+      .panel-content { padding: 13px 14px; }
+      .brand-title { font-size: 14px; }
+      .btn span.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">2026 AI 面试</span>
+      <span class="brand-title">20 道高频母题 + 60+ 连环追问手册</span>
+    </div>
+    <div class="top-actions">
+      <button id="quizModeBtn" class="btn" title="切换通读模式 / 刷题自测模式（折叠所有答案）">
+        <span>🎯</span><span id="quizModeLabel">刷题自测</span>
+      </button>
+      <button id="themeBtn" class="btn" title="切换深色/浅色主题">
+        <span id="themeIcon">🌙</span><span class="hide-sm">夜间</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="backdrop" class="backdrop"></div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="progress-box">
+        <div class="progress-row">
+          <span>刷题掌握进度</span>
+          <span id="progressText">0 / 20</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+      <nav id="tocContainer"></nav>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <h1>2026 最新 AI 岗位高频面试 20 题与深水区连环追问详解</h1>
+        <p class="hero-sub">涵盖底层架构（KV Cache / MLA / MoE / RoPE）、AI Infra 推理加速、分布式训练与 GRPO 后训练、Agent / MCP / 上下文工程与多模态 VLM。点击右上角「🎯 刷题自测」可一键折叠答案默背自测。</p>
+      </section>
+
+      <section class="controls-bar">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜索考点关键词：如 KV Cache、MLA、GRPO、PagedAttention、死循环、量化..." />
+          <button id="searchClear" class="search-clear" aria-label="清除搜索">✕</button>
+        </div>
+        <div id="filterPills" class="filter-pills">
+          <button class="pill active" data-filter="all">全部 (20)</button>
+          <button class="pill" data-filter="m1">一 · 底层架构 (5)</button>
+          <button class="pill" data-filter="m2">二 · 推理与 Infra (5)</button>
+          <button class="pill" data-filter="m3">三 · 训练与 RL (5)</button>
+          <button class="pill" data-filter="m4">四 · Agent 与多模态 (5)</button>
+          <button class="pill" data-filter="unmastered">待攻克</button>
+        </div>
+      </section>
+
+      <div id="introContainer" class="md-prose"></div>
+      <div id="questionsContainer" class="md-prose"></div>
+      <div id="outroContainer" class="md-prose"></div>
+    </main>
+  </div>
+
+  <div class="fab-group">
+    <button id="fabToc" class="fab fab-toc">☰ 题目目录</button>
+    <button id="fabTop" class="fab fab-top" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  </div>
+
+  <!-- Markdown Data -->
+  <script src="data.js"></script>
+
+  <!-- Core Libraries with Automatic Multi-CDN Fallback -->
+  <script>
+    function loadScriptWithFallback(primary, backup) {
+      return new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = primary;
+        s.onload = () => resolve(true);
+        s.onerror = () => {
+          const b = document.createElement('script');
+          b.src = backup;
+          b.onload = () => resolve(true);
+          b.onerror = () => resolve(false);
+          document.head.appendChild(b);
+        };
+        document.head.appendChild(s);
+      });
+    }
+
+    (async function boot() {
+      // Theme setup
+      const savedTheme = localStorage.getItem('ai_iv_theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(savedTheme);
+
+      await Promise.all([
+        loadScriptWithFallback(
+          'https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js',
+          'https://unpkg.com/marked@12.0.2/marked.min.js'
+        ),
+        loadScriptWithFallback(
+          'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js',
+          'https://unpkg.com/katex@0.16.9/dist/katex.min.js'
+        ),
+        loadScriptWithFallback(
+          'https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js',
+          'https://unpkg.com/mermaid@10.9.1/dist/mermaid.min.js'
+        )
+      ]);
+
+      renderApp();
+    })();
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai_iv_theme', theme);
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    // Safe Markdown + KaTeX + Mermaid + GitHub Alert renderer
+    function renderMarkdownSafe(md) {
+      if (!md || !md.trim()) return '';
+      const codeBlocks = [];
+      const inlineCodes = [];
+      const displayMaths = [];
+      const inlineMaths = [];
+
+      let text = md.replace(/\r\n/g, '\n');
+
+      // 1. Protect fenced code blocks
+      text = text.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        const id = codeBlocks.length;
+        codeBlocks.push({ lang: (lang || '').trim().toLowerCase(), code });
+        return `\n\n@@CODEBLOCK${id}@@\n\n`;
+      });
+
+      // 2. Protect inline code
+      text = text.replace(/`([^`\n]+)`/g, (_, code) => {
+        const id = inlineCodes.length;
+        inlineCodes.push(code);
+        return `@@INLINECODE${id}@@`;
+      });
+
+      // 3. Protect escaped dollar \$
+      text = text.replace(/\\\$/g, '@@ESCAPEDDOLLAR@@');
+
+      // 4. Protect display math $$...$$
+      text = text.replace(/\$\$([\s\S]*?)\$\$/g, (_, formula) => {
+        const id = displayMaths.length;
+        displayMaths.push(formula.trim());
+        return `\n\n@@DISPLAYMATH${id}@@\n\n`;
+      });
+
+      // 5. Protect inline math $...$
+      text = text.replace(/\$([^\$\n]+?)\$/g, (_, formula) => {
+        const id = inlineMaths.length;
+        inlineMaths.push(formula.trim());
+        return `@@INLINEMATH${id}@@`;
+      });
+
+      // 6. Convert GitHub Alerts (> [!IMPORTANT] etc.)
+      text = text.replace(
+        /^>[ \t]*\[!(IMPORTANT|TIP|NOTE|WARNING|CAUTION)\][ \t]*(.*)\n((?:^>.*\n?)*)/gm,
+        (_, type, firstLine, restLines) => {
+          const kind = type.toLowerCase();
+          const labels = {
+            important: '📌 核心提示',
+            tip: '💡 备考锦囊',
+            note: '📝 补充说明',
+            warning: '⚠️ 注意事项',
+            caution: '🚨 高危警示'
+          };
+          const bodyMd = ((firstLine ? firstLine + '\n' : '') + restLines.replace(/^>[ \t]?/gm, '')).trim();
+          const innerHtml = window.marked ? window.marked.parse(bodyMd) : bodyMd;
+          return `\n\n<div class="gh-alert ${kind}"><div class="gh-alert-title">${labels[kind] || type}</div>${innerHtml}</div>\n\n`;
+        }
+      );
+
+      // 7. Parse Markdown
+      let html = window.marked
+        ? window.marked.parse(text, { gfm: true, breaks: false })
+        : '<pre>' + escapeHtml(text) + '</pre>';
+
+      // Wrap tables for horizontal scroll on mobile
+      html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
+
+      // 8. Restore math via KaTeX directly on clean unescaped strings
+      html = html.replace(/(?:<p>)?@@DISPLAYMATH(\d+)@@(?:<\/p>)?/g, (_, idx) => {
+        const tex = displayMaths[Number(idx)];
+        if (window.katex) {
+          try {
+            return window.katex.renderToString(tex, { displayMode: true, throwOnError: false, strict: false });
+          } catch (e) {}
+        }
+        return `<pre>$$${escapeHtml(tex)}$$</pre>`;
+      });
+
+      html = html.replace(/@@INLINEMATH(\d+)@@/g, (_, idx) => {
+        const tex = inlineMaths[Number(idx)];
+        if (window.katex) {
+          try {
+            return window.katex.renderToString(tex, { displayMode: false, throwOnError: false, strict: false });
+          } catch (e) {}
+        }
+        return `<code>$${escapeHtml(tex)}$</code>`;
+      });
+
+      // 9. Restore inline code & code blocks (including Mermaid)
+      html = html.replace(/@@INLINECODE(\d+)@@/g, (_, idx) => {
+        return `<code>${escapeHtml(inlineCodes[Number(idx)])}</code>`;
+      });
+
+      html = html.replace(/(?:<p>)?@@CODEBLOCK(\d+)@@(?:<\/p>)?/g, (_, idx) => {
+        const block = codeBlocks[Number(idx)];
+        if (block.lang === 'mermaid') {
+          return `<div class="mermaid-wrap"><div class="mermaid">${escapeHtml(block.code)}</div></div>`;
+        }
+        return `<pre><code>${escapeHtml(block.code)}</code></pre>`;
+      });
+
+      html = html.replace(/@@ESCAPEDDOLLAR@@/g, '$');
+      return html;
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function parseHandbook(rawMd) {
+      const md = rawMd.replace(/\r\n/g, '\n');
+      const firstModIdx = md.indexOf('## 模块一');
+      let introMd = firstModIdx > -1 ? md.slice(0, firstModIdx) : '';
+      // Remove top H1 since hero already renders it
+      introMd = introMd.replace(/^#\s+.*\n+/, '').replace(/\n---\s*$/, '').trim();
+
+      let bodyMd = firstModIdx > -1 ? md.slice(firstModIdx) : md;
+      let outroMd = '';
+      const outroIdx = bodyMd.indexOf('## 附：');
+      if (outroIdx > -1) {
+        outroMd = bodyMd.slice(outroIdx).trim();
+        bodyMd = bodyMd.slice(0, outroIdx).trim();
+      }
+
+      const modules = [];
+      const modRegex = /^##\s+(模块[一二三四][^\n]*)/gm;
+      const modMatches = [...bodyMd.matchAll(modRegex)];
+
+      modMatches.forEach((m, i) => {
+        const modTitle = m[1].trim();
+        const modId = 'm' + (i + 1);
+        const start = m.index + m[0].length;
+        const end = i + 1 < modMatches.length ? modMatches[i + 1].index : bodyMd.length;
+        const modContent = bodyMd.slice(start, end);
+
+        const qRegex = /^###\s+第\s*(\d+)\s*题[：:]\s*([^\n]+)/gm;
+        const qMatches = [...modContent.matchAll(qRegex)];
+        const questions = [];
+
+        qMatches.forEach((qm, qi) => {
+          const qNum = Number(qm[1]);
+          const qTitle = qm[2].trim();
+          const qStart = qm.index + qm[0].length;
+          const qEnd = qi + 1 < qMatches.length ? qMatches[qi + 1].index : modContent.length;
+          const qRaw = modContent.slice(qStart, qEnd).replace(/\n---\s*$/, '').trim();
+
+          // Split into Main Prompt, Main Answer, Follow-ups
+          const ansMarker = qRaw.indexOf('#### 💡');
+          const fuMarker = qRaw.indexOf('#### 🔥');
+
+          let promptMd = '';
+          let answerMd = '';
+          let followups = [];
+
+          if (ansMarker > -1) {
+            promptMd = qRaw.slice(0, ansMarker).replace(/^####\s*🎯[^\n]*\n+/, '').trim();
+            const ansEnd = fuMarker > -1 ? fuMarker : qRaw.length;
+            answerMd = qRaw.slice(ansMarker, ansEnd).replace(/^####\s*💡[^\n]*\n+/, '').replace(/\n---\s*$/, '').trim();
+          } else {
+            answerMd = qRaw;
+          }
+
+          if (fuMarker > -1) {
+            const fuBlock = qRaw.slice(fuMarker).replace(/^####\s*🔥[^\n]*\n+/, '').trim();
+            const subRegex = /^#####\s+([^\n]+)/gm;
+            const subMatches = [...fuBlock.matchAll(subRegex)];
+            subMatches.forEach((sm, si) => {
+              const fuTitle = sm[1].trim();
+              const sStart = sm.index + sm[0].length;
+              const sEnd = si + 1 < subMatches.length ? subMatches[si + 1].index : fuBlock.length;
+              const fuBody = fuBlock.slice(sStart, sEnd).replace(/\n---\s*$/, '').trim();
+              followups.push({ title: fuTitle, bodyMd: fuBody });
+            });
+          }
+
+          questions.push({
+            num: qNum,
+            id: `q-${qNum}`,
+            modId,
+            modShort: modTitle.split('：')[0],
+            title: qTitle,
+            promptMd,
+            answerMd,
+            followups,
+            searchText: `${qNum} ${qTitle} ${promptMd} ${answerMd} ${followups.map(f => f.title + ' ' + f.bodyMd).join(' ')}`.toLowerCase()
+          });
+        });
+
+        modules.push({ id: modId, title: modTitle, questions });
+      });
+
+      return { introMd, modules, outroMd };
+    }
+
+    let appState = {
+      quizMode: false,
+      filter: 'all',
+      query: '',
+      mastered: JSON.parse(localStorage.getItem('ai_iv_mastered') || '{}'),
+      parsed: null
+    };
+
+    function renderApp() {
+      const raw = window.INTERVIEW_MD || '';
+      appState.parsed = parseHandbook(raw);
+
+      // Intro & Outro
+      document.getElementById('introContainer').innerHTML =
+        `<div class="extra-card">${renderMarkdownSafe(appState.parsed.introMd)}</div>`;
+      if (appState.parsed.outroMd) {
+        document.getElementById('outroContainer').innerHTML =
+          `<div class="extra-card">${renderMarkdownSafe(appState.parsed.outroMd)}</div>`;
+      }
+
+      renderQuestionsAndToc();
+      bindEvents();
+      runMermaid();
+    }
+
+    function renderQuestionsAndToc() {
+      const { modules } = appState.parsed;
+      const qContainer = document.getElementById('questionsContainer');
+      const tocContainer = document.getElementById('tocContainer');
+
+      let qHtml = '';
+      let tocHtml = '';
+      const openAttr = appState.quizMode ? '' : 'open';
+
+      modules.forEach((mod) => {
+        const visibleQs = mod.questions.filter((q) => {
+          if (appState.filter === 'unmastered' && appState.mastered[q.num]) return false;
+          if (appState.filter.startsWith('m') && appState.filter !== mod.id) return false;
+          if (appState.query && !q.searchText.includes(appState.query)) return false;
+          return true;
+        });
+
+        // Always build full TOC
+        tocHtml += `<div class="toc-group-title">${escapeHtml(mod.title.replace(/（.*?）/, ''))}</div>`;
+        mod.questions.forEach((q) => {
+          const isDone = !!appState.mastered[q.num];
+          const shortTitle = q.title.replace(/^【[^】]+】/, '');
+          tocHtml += `
+            <a class="toc-item ${isDone ? 'done' : ''}" href="#${q.id}" data-qnum="${q.num}">
+              <span class="toc-num">${isDone ? '✓' : 'Q' + q.num}</span>
+              <span>${escapeHtml(shortTitle)}</span>
+            </a>`;
+        });
+
+        if (visibleQs.length === 0) return;
+
+        qHtml += `<div class="module-banner">${escapeHtml(mod.title)}</div>`;
+        visibleQs.forEach((q) => {
+          const isDone = !!appState.mastered[q.num];
+          const followupsHtml = q.followups.map((fu) => `
+            <details class="answer-panel followup-panel" ${openAttr}>
+              <summary><span>🔥 ${renderInlineTitle(fu.title)}</span></summary>
+              <div class="panel-content">${renderMarkdownSafe(fu.bodyMd)}</div>
+            </details>
+          `).join('');
+
+          qHtml += `
+            <article id="${q.id}" class="q-card ${isDone ? 'mastered' : ''}" data-qnum="${q.num}">
+              <div class="q-card-header">
+                <div class="q-title-wrap">
+                  <div class="q-meta">
+                    <span class="q-badge">第 ${q.num} 题</span>
+                    <span class="q-mod-tag">${escapeHtml(q.modShort)}</span>
+                  </div>
+                  <h3 class="q-title">${renderInlineTitle(q.title)}</h3>
+                </div>
+                <button class="master-btn ${isDone ? 'done' : ''}" onclick="toggleMastered(${q.num})">
+                  ${isDone ? '✓ 已掌握' : '○ 标记掌握'}
+                </button>
+              </div>
+              <div class="q-card-body">
+                <div class="prompt-box">
+                  <div class="prompt-label">🎯 面试官主问题</div>
+                  ${renderMarkdownSafe(q.promptMd)}
+                </div>
+                <details class="answer-panel" ${openAttr}>
+                  <summary><span>💡 满分标准回答</span></summary>
+                  <div class="panel-content">${renderMarkdownSafe(q.answerMd)}</div>
+                </details>
+                ${q.followups.length ? `<div class="followup-section-title">⚡ 面试官深水区连环追问（${q.followups.length} 连问）</div>${followupsHtml}` : ''}
+              </div>
+            </article>
+          `;
+        });
+      });
+
+      if (!qHtml) {
+        qHtml = `<div class="extra-card" style="text-align:center;color:var(--text-muted);padding:40px 20px;">未找到匹配的面试题，请尝试清空搜索词或切换筛选标签。</div>`;
+      }
+
+      qContainer.innerHTML = qHtml;
+      tocContainer.innerHTML = tocHtml;
+      updateProgressUI();
+    }
+
+    function renderInlineTitle(title) {
+      // Allow inline math $...$ and backticks `...` in headings
+      let s = escapeHtml(title);
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      s = s.replace(/\$([^\$]+)\$/g, (_, tex) => {
+        if (window.katex) {
+          try { return window.katex.renderToString(tex, { displayMode: false, throwOnError: false }); } catch (e) {}
+        }
+        return tex;
+      });
+      return s;
+    }
+
+    window.toggleMastered = function(qNum) {
+      if (appState.mastered[qNum]) {
+        delete appState.mastered[qNum];
+      } else {
+        appState.mastered[qNum] = true;
+      }
+      localStorage.setItem('ai_iv_mastered', JSON.stringify(appState.mastered));
+      const card = document.querySelector(`.q-card[data-qnum="${qNum}"]`);
+      if (card) {
+        const done = !!appState.mastered[qNum];
+        card.classList.toggle('mastered', done);
+        const btn = card.querySelector('.master-btn');
+        btn.classList.toggle('done', done);
+        btn.textContent = done ? '✓ 已掌握' : '○ 标记掌握';
+      }
+      const tocLink = document.querySelector(`.toc-item[data-qnum="${qNum}"]`);
+      if (tocLink) {
+        const done = !!appState.mastered[qNum];
+        tocLink.classList.toggle('done', done);
+        tocLink.querySelector('.toc-num').textContent = done ? '✓' : 'Q' + qNum;
+      }
+      updateProgressUI();
+    };
+
+    function updateProgressUI() {
+      const count = Object.keys(appState.mastered).length;
+      document.getElementById('progressText').textContent = `${count} / 20`;
+      document.getElementById('progressFill').style.width = `${(count / 20) * 100}%`;
+    }
+
+    async function runMermaid() {
+      if (!window.mermaid) return;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: isDark ? 'dark' : 'default',
+        securityLevel: 'loose'
+      });
+      try {
+        await window.mermaid.run({ querySelector: '.mermaid' });
+      } catch (e) {
+        console.warn('Mermaid render warning:', e);
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById('quizModeBtn').addEventListener('click', () => {
+        appState.quizMode = !appState.quizMode;
+        const btn = document.getElementById('quizModeBtn');
+        const label = document.getElementById('quizModeLabel');
+        btn.classList.toggle('active', appState.quizMode);
+        label.textContent = appState.quizMode ? '自测中(答案已折叠)' : '刷题自测';
+        document.querySelectorAll('details.answer-panel').forEach((d) => {
+          d.open = !appState.quizMode;
+        });
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+      let timer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(timer);
+        searchClear.style.display = searchInput.value ? 'block' : 'none';
+        timer = setTimeout(() => {
+          appState.query = searchInput.value.trim().toLowerCase();
+          renderQuestionsAndToc();
+          runMermaid();
+        }, 180);
+      });
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchClear.style.display = 'none';
+        appState.query = '';
+        renderQuestionsAndToc();
+        runMermaid();
+      });
+
+      document.getElementById('filterPills').addEventListener('click', (e) => {
+        const pill = e.target.closest('.pill');
+        if (!pill) return;
+        document.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        appState.filter = pill.dataset.filter;
+        renderQuestionsAndToc();
+        runMermaid();
+      });
+
+      // Mobile drawer
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('backdrop');
+      const closeDrawer = () => {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('open');
+      };
+      document.getElementById('fabToc').addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('open');
+      });
+      backdrop.addEventListener('click', closeDrawer);
+      document.getElementById('tocContainer').addEventListener('click', (e) => {
+        const link = e.target.closest('.toc-item');
+        if (!link) return;
+        if (appState.filter !== 'all' || appState.query) {
+          appState.filter = 'all';
+          appState.query = '';
+          searchInput.value = '';
+          searchClear.style.display = 'none';
+          document.querySelectorAll('.pill').forEach((p) => p.classList.toggle('active', p.dataset.filter === 'all'));
+          renderQuestionsAndToc();
+          runMermaid();
+        }
+        closeDrawer();
+      });
+    }
+  </script>
+</body>
+</html>
