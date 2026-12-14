@@ -1,10 +1,13 @@
 /**
- * Unified Multi-Track Interview Hub Engine (core-engine.js v3)
+ * Unified Multi-Track Interview Hub Engine (core-engine.js v4)
  * Powers all 5 responsive templates (Desktop / Tablet / Mobile) in a single GitHub Pages repo:
  *  - Track 'rcf' (Default): 散爆《逆向坍塌：F》(Rc:F) UE客户端开发（关卡&AI向）100题 + 岗位&简历深度匹配分析
  *  - Track 'ai': 2026 AI 大模型算法 & Infra 高频 20 母题 (80+ 追问, 支持四阶精讲版 / 考前速背版)
+ *  - Track 'ue107': UE / C++ / Lua 游戏客户端通用真题 107 题（原卷 102 题 + GAS 补充 5 题，大白话精解）
  */
 (function () {
+  const VALID_TRACKS = ['rcf', 'ai', 'ue107'];
+
   const TRACKS = [
     {
       id: 'rcf',
@@ -13,6 +16,14 @@
       name: '散爆《逆向坍塌：F》UE5 关卡&AI 100 题',
       pillLabel: '🎮 散爆 Rc:F · UE5关卡&AI (100题)',
       desc: '岗位&简历深度匹配报告 + 60题雷火项目深挖 + 40题PCG/动态事件/UE5核心'
+    },
+    {
+      id: 'ue107',
+      shortBadge: 'UE 107题',
+      icon: '🔥',
+      name: 'UE / C++ / Lua 通用真题 107 题（大白话版）',
+      pillLabel: '🔥 UE/C++/Lua 真题 (107题)',
+      desc: '原卷102题 + GAS补全5题 · 一句话大白话 + 生活比喻 + 图解避坑 + 口述模板'
     },
     {
       id: 'ai',
@@ -71,12 +82,12 @@
     try {
       const params = new URLSearchParams(location.search);
       const qTrack = (params.get('track') || '').toLowerCase();
-      if (qTrack === 'rcf' || qTrack === 'ai') {
+      if (VALID_TRACKS.includes(qTrack)) {
         localStorage.setItem('ai_iv_track', qTrack);
         return qTrack;
       }
       const saved = localStorage.getItem('ai_iv_track');
-      if (saved === 'ai' || saved === 'rcf') return saved;
+      if (VALID_TRACKS.includes(saved)) return saved;
     } catch (e) {}
     return 'rcf';
   }
@@ -90,7 +101,7 @@
   }
 
   function switchTrack(targetTrack) {
-    if (targetTrack !== 'rcf' && targetTrack !== 'ai') return;
+    if (!VALID_TRACKS.includes(targetTrack)) return;
     const current = getActiveTrack();
     try {
       localStorage.setItem('ai_iv_track', targetTrack);
@@ -285,8 +296,21 @@
           color: #fff;
           box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
         }
+        .tab.active-ue107 {
+          background: linear-gradient(135deg, #ea580c, #d97706);
+          border-color: rgba(251, 191, 36, 0.7);
+          color: #fff;
+          box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4);
+        }
+        .actions-wrap {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 6px;
+        }
         .action-btn {
           appearance: none;
+          text-decoration: none;
           border: 1px dashed rgba(251, 191, 36, 0.55);
           background: rgba(245, 158, 11, 0.14);
           color: #fde68a;
@@ -305,6 +329,16 @@
           background: rgba(245, 158, 11, 0.25);
           color: #fff;
         }
+        .action-btn.action-standalone {
+          border-style: solid;
+          border-color: rgba(56, 189, 248, 0.55);
+          background: rgba(14, 165, 233, 0.16);
+          color: #bae6fd;
+        }
+        .action-btn.action-standalone:hover {
+          background: rgba(14, 165, 233, 0.3);
+          color: #fff;
+        }
         @media (max-width: 680px) {
           .bar {
             flex-direction: column;
@@ -314,18 +348,21 @@
           .tab-label { display: none; }
           .tabs {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 5px;
           }
           .tab {
             justify-content: center;
-            font-size: 11.5px;
-            padding: 7px 6px;
+            font-size: 11px;
+            padding: 7px 4px;
             text-align: center;
+          }
+          .actions-wrap {
+            width: 100%;
           }
           .action-btn {
             justify-content: center;
-            width: 100%;
+            flex: 1;
           }
         }
       </style>
@@ -335,15 +372,23 @@
           <button type="button" class="tab ${activeTrack === 'rcf' ? 'active-rcf' : ''}" data-track="rcf">
             <span>🎮 散爆 Rc:F (100题)</span>
           </button>
+          <button type="button" class="tab ${activeTrack === 'ue107' ? 'active-ue107' : ''}" data-track="ue107">
+            <span>🔥 UE/C++/Lua (107题)</span>
+          </button>
           <button type="button" class="tab ${activeTrack === 'ai' ? 'active-ai' : ''}" data-track="ai">
             <span>🤖 AI 大模型 (20母题)</span>
           </button>
         </div>
+        <div class="actions-wrap">
         ${
           activeTrack === 'rcf'
             ? `<button type="button" class="action-btn" id="jumpIntroBtn">📊 展开《散爆 Rc:F 岗位拆解 &amp; 简历匹配分析》→</button>`
+            : activeTrack === 'ue107'
+            ? `<button type="button" class="action-btn" id="jumpIntroBtn">📖 导读 &amp; 3处原卷勘误 →</button>
+               <a class="action-btn action-standalone" href="./ue-107/">⚡ 独立精读/速刷版 ↗</a>`
             : `<button type="button" class="action-btn" id="jumpIntroBtn">🛠️ 直达《${activeEdition === 'deep' ? '第 0 章：零基础底座扫盲' : '全景知识导言'}》→</button>`
         }
+        </div>
       </div>
     `;
 
@@ -381,6 +426,158 @@
             .replace('导言 & 全景知识图谱', '🛠️ 第 0 章：零基础 5 分钟底座扫盲 & 四卷总导航')
             .replace('导言与全景知识图谱', '🛠️ 第 0 章：零基础 5 分钟底座扫盲 & 四卷总导航');
         });
+      }
+      return;
+    }
+
+    // Branding adaptation for Track 'ue107' (UE / C++ / Lua 通用真题 107 题大白话版)
+    if (activeTrack === 'ue107') {
+      document.title = 'UE / C++ / Lua 游戏客户端通用真题 107 题 · 大白话通俗精解';
+      const totalQ = (parsedData && parsedData.questions && parsedData.questions.length) || 107;
+      const totalMod = (parsedData && parsedData.modules && parsedData.modules.length) || 8;
+      const tplId = detectCurrentTemplateId();
+
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.setAttribute(
+          'placeholder',
+          '搜索 虚函数、std::move、Lua三色标记、UE5.4 GC、RPC、Root Motion、GAS、延迟渲染…'
+        );
+      }
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      const textUpdates = [];
+      while (walker.nextNode()) {
+        const n = walker.currentNode;
+        const v = n.nodeValue || '';
+        if (
+          v.includes('导言 & 全景知识图谱') ||
+          v.trim() === '导言与全景知识图谱' ||
+          v.includes('01 — 20') ||
+          v.includes('四大模块 · Bento 快捷导航') ||
+          v.includes('高频 20 题 · 深水区追问') ||
+          v.includes('20 题闯关地图')
+        ) {
+          textUpdates.push(n);
+        }
+      }
+      textUpdates.forEach((n) => {
+        n.nodeValue = n.nodeValue
+          .replace('导言 & 全景知识图谱', '📖 必读总纲：原卷 3 处勘误速查 + 八大模块全景导航（含独立精读版入口）')
+          .replace('导言与全景知识图谱', '📖 必读总纲：原卷 3 处勘误速查 + 八大模块全景导航（含独立精读版入口）')
+          .replace('01 — 20', '01 — ' + totalQ)
+          .replace('四大模块 · Bento 快捷导航', '八大模块 · Bento 快捷导航')
+          .replace('高频 20 题 · 深水区追问', '通用真题 107 题 · 大白话通俗精解')
+          .replace('20 题闯关地图', totalQ + ' 题闯关地图');
+      });
+
+      if (tplId === '1') {
+        const eyebrow = document.querySelector('.hero .eyebrow');
+        if (eyebrow) eyebrow.innerHTML = '<span class="eyebrow-dot"></span>UE / C++ / LUA · 102 原题 + 5 GAS 补全 · 人人能读懂';
+        const h1 = document.querySelector('.hero h1');
+        if (h1) h1.innerHTML = '<span class="gradient">UE / C++ / Lua 通用真题</span><br />107 题大白话通俗精解手册';
+        const lead = document.querySelector('.hero-lead');
+        if (lead) {
+          lead.textContent =
+            '完整收录 C++、Lua/UnLua、UE 核心、AI 与寻路、网络同步、动画系统、图形学共 102 道真题，并贴心补全原卷留白的 GAS 高频 5 题。每题均配一句话大白话、生活比喻、避坑提醒与口述模板！';
+        }
+        const fuNote = document.getElementById('statFollowups');
+        if (fuNote) {
+          fuNote.textContent = '102道原卷真题 + 5道GAS补全';
+          const card = fuNote.closest('.stat-card');
+          if (card) {
+            const lbl = card.querySelector('.stat-label');
+            const val = card.querySelector('.stat-value');
+            if (lbl) lbl.textContent = '原卷 + 补全';
+            if (val) val.textContent = '102+5';
+          }
+        }
+        const footerFirst = document.querySelector('.footer span:first-child');
+        if (footerFirst) {
+          footerFirst.innerHTML = '<strong>UE / C++ / Lua 通用面试真题 107 题</strong> · 大白话精解版 / 支持 5 套模板与独立速刷版';
+        }
+        const brandStrong = document.querySelector('.topbar strong, .brand strong');
+        if (brandStrong && brandStrong.textContent.includes('AI')) {
+          brandStrong.textContent = 'UE / C++ / Lua 107题 · 通俗精解';
+        }
+      } else if (tplId === '2') {
+        const eb = document.querySelector('.hero .eyebrow span:last-child');
+        if (eb) eb.textContent = 'UE / C++ / Lua 游戏客户端通用真题 · 纸墨书院精读版';
+        const h1 = document.querySelector('.hero h1');
+        if (h1) {
+          h1.innerHTML =
+            '<span>UE / C++ / Lua 真题<em>107 题</em></span>' +
+            '<span><em>大白话</em>生活比喻 · <em>零门槛</em>源码精解</span>';
+        }
+        const lede = document.querySelector('.hero-lede');
+        if (lede) {
+          lede.textContent =
+            '涵盖 C++、Lua/UnLua、UE 核心、AI、网络同步、动画、图形学与 GAS 八大板块。把枯燥八股翻译成人话，附原卷 3 处勘误与面试口述模板。';
+        }
+        const secondStat = document.querySelectorAll('.hero-stats .hero-stat')[1];
+        if (secondStat) {
+          const val = secondStat.querySelector('.hero-stat-value');
+          const lbl = secondStat.querySelector('.hero-stat-label');
+          if (val) val.innerHTML = '<span>102+5</span><small>题</small>';
+          if (lbl) lbl.textContent = '原卷真题 + GAS补全';
+        }
+      } else if (tplId === '3') {
+        const bt = document.querySelector('.brand-title');
+        if (bt) bt.textContent = 'UE / C++ / Lua 通用真题 107 题';
+        const bs = document.querySelector('.brand-subtitle');
+        if (bs) bs.textContent = '102原题 + 5 GAS补全 · 大白话冲刺牌组闯关';
+        const hk = document.querySelector('.hero-kicker');
+        if (hk) hk.textContent = '🔥 UE · C++ · LUA · 107 Q&A SPRINT';
+        const ht = document.querySelector('.hero-title');
+        if (ht) ht.textContent = '用大白话吃透 107 道游戏开发高频真题';
+        const hd = document.querySelector('.hero-desc');
+        if (hd) hd.textContent = '先看面试官原题自己想思路，再翻卡核对一句话大白话、底层原理与口述模板！';
+        const sf = document.getElementById('statFollowups');
+        if (sf) {
+          sf.textContent = '102+5';
+          const sp = sf.nextElementSibling;
+          if (sp) sp.textContent = '原卷+GAS';
+        }
+      } else if (tplId === '4') {
+        const eb = document.querySelector('.hero-eyebrow');
+        if (eb) eb.innerHTML = '<span class="eyebrow-dot"></span>UE / C++ / Lua 游戏开发大白话精解';
+        const h1 = document.querySelector('.hero h1');
+        if (h1) h1.innerHTML = '107 道高频真题<br><span class="grad">大白话秒懂 · 底层原理一次通透</span>';
+        const lead = document.querySelector('.hero-lead');
+        if (lead) {
+          lead.textContent =
+            '八大模块全覆盖：C++、Lua/UnLua、UE 核心与 GC、AI 寻路、网络同步、动画系统、图形学与 GAS 补全，附独立精读/考前速刷版入口。';
+        }
+        const sf = document.getElementById('statFollowups');
+        if (sf) {
+          sf.textContent = '102+5';
+          const sp = sf.nextElementSibling;
+          if (sp) sp.textContent = '原卷+GAS';
+        }
+      } else if (tplId === '5') {
+        const tt = document.querySelector('.terminal-title');
+        if (tt) tt.textContent = 'zsh — ~/interview-hub/ue-cpp-lua-107';
+        const cmd = document.querySelector('.hero-command');
+        if (cmd) {
+          cmd.innerHTML =
+            '<span class="prompt-sign">➜</span> <span class="command">./interview</span> --track ue107 --cpp-lua-ue-net-anim --questions ' +
+            totalQ;
+        }
+        const ht = document.getElementById('heroTitle');
+        if (ht) ht.innerHTML = 'UE / C++ / Lua 通用真题 <span class="accent">107 题</span>大白话精解';
+        const lead = document.querySelector('.hero-lead');
+        if (lead) {
+          lead.textContent =
+            '原卷 102 题 + GAS 高频补全 5 题，覆盖八大核心模块。每题含一句话大白话、生活比喻、ASCII 示意图、避坑指南与口述模板。';
+        }
+        const sf = document.getElementById('statFollowups');
+        if (sf) {
+          sf.textContent = '102+5';
+          const sp = sf.nextElementSibling;
+          if (sp) sp.textContent = 'ORIG+GAS';
+        }
+        const sm = document.getElementById('statModules');
+        if (sm) sm.textContent = String(totalMod);
       }
       return;
     }
@@ -557,10 +754,19 @@
     const shadow = host.attachShadow({ mode: 'open' });
     const seenHint = localStorage.getItem('ai_iv_seen_switcher_v3') === '1';
 
-    const badgeText = currentTrack === 'rcf' ? 'Rc:F' : currentEdition === 'deep' ? '精讲' : '速背';
+    const badgeText =
+      currentTrack === 'rcf'
+        ? 'Rc:F'
+        : currentTrack === 'ue107'
+        ? 'UE107'
+        : currentEdition === 'deep'
+        ? '精讲'
+        : '速背';
     const badgeBg =
       currentTrack === 'rcf'
         ? 'linear-gradient(135deg, #4f46e5, #7c3aed)'
+        : currentTrack === 'ue107'
+        ? 'linear-gradient(135deg, #ea580c, #f59e0b)'
         : currentEdition === 'deep'
         ? 'linear-gradient(135deg, #059669, #10b981)'
         : 'linear-gradient(135deg, #d97706, #f59e0b)';
@@ -924,7 +1130,7 @@
         <div class="panel-head">
           <div class="panel-title">
             <span>🗂️ 多岗位题库中心</span>
-            <span class="m4-tag">双专题 · 5皮肤</span>
+            <span class="m4-tag">三专题 · 5皮肤</span>
           </div>
           <button class="close-btn" id="closeBtn" aria-label="关闭">✕</button>
         </div>
@@ -952,6 +1158,17 @@
                 <span>📊 直达《散爆 Rc:F 岗位拆解 &amp; 简历匹配分析》</span>
                 <span>阅读 →</span>
               </button>
+            `
+            : currentTrack === 'ue107'
+            ? `
+              <button class="ch0-btn" id="ch0Btn" style="margin-bottom:7px;">
+                <span>📖 直达《原卷 3 处勘误 &amp; 八大模块导航》</span>
+                <span>阅读 →</span>
+              </button>
+              <a class="ch0-btn" href="./ue-107/" style="text-decoration:none;border-color:rgba(251,191,36,0.55);background:rgba(245,158,11,0.14);color:#fde68a;">
+                <span>⚡ 独立专属版（精读 / 速刷 / 自测）</span>
+                <span>打开 ↗</span>
+              </a>
             `
             : `
               <div class="sec-label">📚 AI 题库版本切换（20题进度互通）</div>
@@ -999,7 +1216,7 @@
             `;
           }).join('')}
         </div>
-        <div class="foot-tip">支持 URL 参数 <code>?track=rcf</code> 或 <code>?track=ai</code> 直接分享到手机/平板</div>
+        <div class="foot-tip">支持 <code>?track=rcf</code> / <code>?track=ue107</code> / <code>?track=ai</code> 或 <a href="./ue-107/" style="color:#7dd3fc;">/ue-107/</a> 直达分享</div>
       </div>
     `;
 
@@ -1381,7 +1598,10 @@
   });
 
   function getMasteredStorageKey() {
-    return getActiveTrack() === 'rcf' ? 'ai_iv_mastered_rcf' : 'ai_iv_mastered';
+    const t = getActiveTrack();
+    if (t === 'rcf') return 'ai_iv_mastered_rcf';
+    if (t === 'ue107') return 'ai_iv_mastered_ue107';
+    return 'ai_iv_mastered';
   }
 
   window.InterviewEngine = {
@@ -1421,6 +1641,9 @@
       if (activeTrack === 'rcf' && !window.INTERVIEW_MD_RCF) {
         tasks.push(loadScript('data-rcf.js?v=3', './data-rcf.js'));
       }
+      if (activeTrack === 'ue107' && !window.INTERVIEW_MD_UE107) {
+        tasks.push(loadScript('data-ue107.js?v=4', './data-ue107.js'));
+      }
 
       await Promise.all(tasks);
 
@@ -1428,6 +1651,8 @@
         let activeMd = '';
         if (activeTrack === 'rcf') {
           activeMd = window.INTERVIEW_MD_RCF || '';
+        } else if (activeTrack === 'ue107') {
+          activeMd = window.INTERVIEW_MD_UE107 || '';
         } else {
           activeMd =
             getActiveEdition() === 'concise' && window.INTERVIEW_MD_CONCISE

@@ -4,7 +4,11 @@
 > - 🎮 **专题一（默认）：散爆网络《逆向坍塌：F》(Rc:F) · UE5 客户端（关卡&AI向）100 题 + 岗位匹配深度分析**
 >   👉 https://zxclss.github.io/ai-interview-2026/?track=rcf
 >   - 📄 离线 Markdown 归档：[01_岗位与简历深度匹配分析.md](./rcf/01_岗位与简历深度匹配分析.md) ｜ [02_简历项目深度拷问60题.md](./rcf/02_简历项目深度拷问60题.md) ｜ [03_岗位需求与UE5客户端核心40题.md](./rcf/03_岗位需求与UE5客户端核心40题.md)
-> - 🤖 **专题二：2026 AI 大模型算法 & Infra 高频面试 20 母题（80+ 连环追问，支持四阶精讲版 / 考前速背版）**
+> - 🔥 **专题二：UE / C++ / Lua 游戏客户端通用真题 107 题（原卷 102 题 + GAS 高频补全 5 题，大白话通俗精解）**
+>   👉 主站 5 皮肤 & 抽认卡版：https://zxclss.github.io/ai-interview-2026/?track=ue107
+>   👉 独立专属精读 / 考前速刷 / 背题自测版：https://zxclss.github.io/ai-interview-2026/ue-107/
+>   - 📄 离线 Markdown 归档：[UE_CPP_Lua_107题大白话精解.md](./ue-107/UE_CPP_Lua_107题大白话精解.md)
+> - 🤖 **专题三：2026 AI 大模型算法 & Infra 高频面试 20 母题（80+ 连环追问，支持四阶精讲版 / 考前速背版）**
 >   👉 https://zxclss.github.io/ai-interview-2026/?track=ai
 >   - ⚡ 考前 30 分钟速背精粹版 Markdown：[handbook_concise.md](./handbook_concise.md)
 
