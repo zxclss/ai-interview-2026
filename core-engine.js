@@ -1,6 +1,8 @@
 /**
- * Shared Core Parser, Math/Mermaid Renderer & Global 5-Template Switcher
- * Powers all 5 MiniMax-M4 frontend templates seamlessly.
+ * Shared Core Parser, Math/Mermaid Renderer & Global 5-Template + Dual-Edition Switcher
+ * Supports both:
+ *  - 'deep' (Default): 1 Foundation Guide (Chapter 0) + 4 Deep-Dive Volumes (4-Stage Progressive Explanations)
+ *  - 'concise': Rapid Pre-Interview Cheat-Sheet Edition
  */
 (function () {
   const TEMPLATES = [
@@ -46,6 +48,14 @@
     }
   ];
 
+  function getActiveEdition() {
+    try {
+      return localStorage.getItem('ai_iv_edition') === 'concise' ? 'concise' : 'deep';
+    } catch (e) {
+      return 'deep';
+    }
+  }
+
   function detectCurrentTemplateId() {
     const path = (location.pathname.split('/').pop() || '').toLowerCase();
     for (const t of TEMPLATES) {
@@ -66,11 +76,68 @@
         break;
       }
     }
-    return bestId || ( /^#q-\d+$/.test(location.hash) ? location.hash : '' );
+    return bestId || (/^#q-\d+$/.test(location.hash) ? location.hash : '');
+  }
+
+  function openAndScrollToChapterZero() {
+    // Expand any collapsible intro section across all 5 templates and scroll to it
+    const candidates = [
+      document.getElementById('introDetails'),
+      document.getElementById('introFold'),
+      document.getElementById('intro'),
+      document.getElementById('introBody'),
+      document.getElementById('introContent')
+    ];
+    let targetEl = null;
+    for (const el of candidates) {
+      if (!el) continue;
+      if (el.tagName === 'DETAILS') el.open = true;
+      const parentDetails = el.closest && el.closest('details');
+      if (parentDetails) parentDetails.open = true;
+      const childDetails = el.querySelector && el.querySelector('details');
+      if (childDetails) childDetails.open = true;
+      if (!targetEl) targetEl = el;
+    }
+    // Also check custom fold components (e.g., template-1 .fold)
+    document.querySelectorAll('details, .fold').forEach((d) => {
+      if (d.textContent && (d.textContent.includes('导言') || d.textContent.includes('第 0 章'))) {
+        if (d.tagName === 'DETAILS') d.open = true;
+        d.classList.add('open', 'is-open');
+        const btn = d.querySelector('button[aria-expanded="false"]');
+        if (btn) btn.click();
+        if (!targetEl) targetEl = d;
+      }
+    });
+
+    if (targetEl) {
+      setTimeout(() => {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function upgradeIntroLabelsForDeepEdition() {
+    if (getActiveEdition() !== 'deep') return;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    const toUpdate = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.nodeValue && node.nodeValue.includes('导言 & 全景知识图谱')) {
+        toUpdate.push(node);
+      } else if (node.nodeValue && node.nodeValue.trim() === '导言与全景知识图谱') {
+        toUpdate.push(node);
+      }
+    }
+    toUpdate.forEach((n) => {
+      n.nodeValue = n.nodeValue
+        .replace('导言 & 全景知识图谱', '🛠️ 第 0 章：零基础 5 分钟底座扫盲 & 四卷总导航')
+        .replace('导言与全景知识图谱', '🛠️ 第 0 章：零基础 5 分钟底座扫盲 & 四卷总导航');
+    });
   }
 
   function mountGlobalTemplateSwitcher() {
-    // Do not mount inside preview.html iframe comparison wrapper if user explicitly opened preview.html
     try {
       if (window.self !== window.top && window.top.location.pathname.endsWith('preview.html')) {
         return;
@@ -80,12 +147,13 @@
     if (document.getElementById('iv-global-tpl-switcher')) return;
 
     const currentId = detectCurrentTemplateId();
+    const currentEdition = getActiveEdition();
     const host = document.createElement('div');
     host.id = 'iv-global-tpl-switcher';
     document.body.appendChild(host);
 
     const shadow = host.attachShadow({ mode: 'open' });
-    const seenHint = localStorage.getItem('ai_iv_seen_switcher') === '1';
+    const seenHint = localStorage.getItem('ai_iv_seen_switcher_v2') === '1';
 
     shadow.innerHTML = `
       <style>
@@ -106,20 +174,20 @@
           appearance: none;
           border: 1px solid rgba(255, 255, 255, 0.2);
           border-right: none;
-          background: rgba(15, 23, 42, 0.82);
+          background: rgba(15, 23, 42, 0.84);
           backdrop-filter: blur(16px) saturate(180%);
           -webkit-backdrop-filter: blur(16px) saturate(180%);
           color: #f8fafc;
           padding: 10px 9px 10px 11px;
           border-radius: 14px 0 0 14px;
           cursor: pointer;
-          box-shadow: -4px 8px 24px rgba(0, 0, 0, 0.24);
+          box-shadow: -4px 8px 24px rgba(0, 0, 0, 0.26);
           display: flex;
           flex-direction: column;
           align-items: center;
           gap: 4px;
           transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
-          opacity: 0.86;
+          opacity: 0.88;
           user-select: none;
         }
         .trigger:hover, .trigger.open {
@@ -139,14 +207,14 @@
           width: 7px;
           height: 7px;
           border-radius: 50%;
-          background: #38bdf8;
-          box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+          background: #34d399;
+          box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75);
           animation: pulse 1.8s infinite;
         }
         @keyframes pulse {
-          0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
-          70% { box-shadow: 0 0 0 7px rgba(56, 189, 248, 0); }
-          100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+          0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.8); }
+          70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+          100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
         }
         .trigger-label {
           writing-mode: vertical-rl;
@@ -157,19 +225,19 @@
           color: #e2e8f0;
         }
         .trigger-badge {
-          font-size: 10px;
+          font-size: 9.5px;
           font-weight: 800;
-          background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+          background: ${currentEdition === 'deep' ? 'linear-gradient(135deg, #059669, #10b981)' : 'linear-gradient(135deg, #d97706, #f59e0b)'};
           color: #fff;
           border-radius: 99px;
-          padding: 1px 5px;
+          padding: 1.5px 5px;
           margin-top: 2px;
         }
 
         .backdrop {
           position: fixed;
           inset: 0;
-          background: rgba(2, 6, 23, 0.42);
+          background: rgba(2, 6, 23, 0.45);
           backdrop-filter: blur(2px);
           -webkit-backdrop-filter: blur(2px);
           z-index: 2147482998;
@@ -187,14 +255,16 @@
           right: 14px;
           top: 50%;
           transform: translateY(-50%) scale(0.96);
-          width: min(330px, calc(100vw - 28px));
-          background: rgba(15, 23, 42, 0.94);
+          width: min(346px, calc(100vw - 28px));
+          max-height: calc(100vh - 32px);
+          overflow-y: auto;
+          background: rgba(15, 23, 42, 0.95);
           backdrop-filter: blur(24px) saturate(180%);
           -webkit-backdrop-filter: blur(24px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.14);
+          border: 1px solid rgba(255, 255, 255, 0.15);
           border-radius: 20px;
-          padding: 16px;
-          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+          padding: 15px;
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
           z-index: 2147483001;
           color: #f8fafc;
           opacity: 0;
@@ -210,12 +280,12 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
-          margin-bottom: 12px;
-          padding-bottom: 10px;
+          margin-bottom: 11px;
+          padding-bottom: 9px;
           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
         .panel-title {
-          font-size: 14px;
+          font-size: 13.5px;
           font-weight: 700;
           display: flex;
           align-items: center;
@@ -244,10 +314,80 @@
         }
         .close-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
 
+        .sec-label {
+          font-size: 11px;
+          font-weight: 700;
+          color: #94a3b8;
+          margin: 4px 0 7px;
+          letter-spacing: 0.3px;
+        }
+
+        .ed-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 7px;
+          margin-bottom: 9px;
+        }
+        .ed-btn {
+          appearance: none;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: rgba(255, 255, 255, 0.04);
+          border-radius: 11px;
+          padding: 8px 9px;
+          color: #cbd5e1;
+          text-align: left;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+        .ed-btn:hover {
+          background: rgba(255, 255, 255, 0.09);
+          color: #fff;
+        }
+        .ed-btn.active {
+          background: rgba(16, 185, 129, 0.18);
+          border-color: #34d399;
+          color: #fff;
+        }
+        .ed-name {
+          font-size: 12.5px;
+          font-weight: 700;
+          margin-bottom: 2px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .ed-desc {
+          font-size: 10.5px;
+          color: #94a3b8;
+          line-height: 1.35;
+        }
+
+        .ch0-btn {
+          appearance: none;
+          width: 100%;
+          border: 1px dashed rgba(56, 189, 248, 0.45);
+          background: rgba(14, 165, 233, 0.12);
+          color: #7dd3fc;
+          border-radius: 10px;
+          padding: 8px 11px;
+          font-size: 12px;
+          font-weight: 700;
+          cursor: pointer;
+          margin-bottom: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          transition: background 0.15s ease;
+        }
+        .ch0-btn:hover {
+          background: rgba(14, 165, 233, 0.22);
+          color: #bae6fd;
+        }
+
         .list {
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 7px;
         }
         .item {
           appearance: none;
@@ -255,8 +395,8 @@
           text-align: left;
           border: 1px solid rgba(255, 255, 255, 0.09);
           background: rgba(255, 255, 255, 0.04);
-          border-radius: 13px;
-          padding: 10px 12px;
+          border-radius: 12px;
+          padding: 9px 11px;
           cursor: pointer;
           color: #f1f5f9;
           display: flex;
@@ -281,15 +421,10 @@
           gap: 10px;
           min-width: 0;
         }
-        .swatches {
-          display: flex;
-          flex-direction: column;
-          gap: 3px;
-          flex-shrink: 0;
-        }
         .sw-row {
           display: flex;
           gap: 3px;
+          flex-shrink: 0;
         }
         .dot {
           width: 11px;
@@ -298,15 +433,12 @@
           border: 1px solid rgba(255, 255, 255, 0.22);
         }
         .item-name {
-          font-size: 13.5px;
+          font-size: 13px;
           font-weight: 700;
-          margin-bottom: 2px;
-          display: flex;
-          align-items: center;
-          gap: 6px;
+          margin-bottom: 1px;
         }
         .item-sub {
-          font-size: 11.5px;
+          font-size: 11px;
           color: #94a3b8;
           white-space: nowrap;
           overflow: hidden;
@@ -319,42 +451,61 @@
           flex-shrink: 0;
         }
         .foot-tip {
-          margin-top: 11px;
-          font-size: 11px;
+          margin-top: 10px;
+          font-size: 10.5px;
           color: #94a3b8;
           text-align: center;
-          line-height: 1.45;
+          line-height: 1.4;
         }
       </style>
 
       <div class="backdrop" id="bd"></div>
       <div class="dock">
-        <button class="trigger" id="trig" title="切换 5 套前端主题风格 (Alt+1~5)">
+        <button class="trigger" id="trig" title="切换题库版本(四阶精讲/速背)与 5 套界面风格">
           <span class="trigger-icon">🎨${seenHint ? '' : '<span class="pulse-dot" id="pdot"></span>'}</span>
-          <span class="trigger-label">风格</span>
-          <span class="trigger-badge">${currentId}/5</span>
+          <span class="trigger-label">风格·版本</span>
+          <span class="trigger-badge">${currentEdition === 'deep' ? '精讲' : '速背'}</span>
         </button>
       </div>
 
-      <div class="panel" id="panel" role="dialog" aria-label="切换界面风格模板">
+      <div class="panel" id="panel" role="dialog" aria-label="切换内容版本与界面风格">
         <div class="panel-head">
           <div class="panel-title">
-            <span>🎨 切换界面风格</span>
-            <span class="m4-tag">5 套可选</span>
+            <span>⚙️ 题库版本 &amp; 界面风格</span>
+            <span class="m4-tag">双版本 · 5皮肤</span>
           </div>
           <button class="close-btn" id="closeBtn" aria-label="关闭">✕</button>
         </div>
+
+        <div class="sec-label">📚 内容版本切换（20题进度互通）</div>
+        <div class="ed-grid">
+          <button class="ed-btn ${currentEdition === 'deep' ? 'active' : ''}" data-ed="deep">
+            <div class="ed-name"><span>🌱 四阶精讲版</span><span>${currentEdition === 'deep' ? '✓' : ''}</span></div>
+            <div class="ed-desc">第0章零基础导论 + 4大卷算例与零跳步证明</div>
+          </button>
+          <button class="ed-btn ${currentEdition === 'concise' ? 'active' : ''}" data-ed="concise">
+            <div class="ed-name"><span>⚡ 考前速背版</span><span>${currentEdition === 'concise' ? '✓' : ''}</span></div>
+            <div class="ed-desc">高频标准答案与60+追问要点速查</div>
+          </button>
+        </div>
+
+        ${currentEdition === 'deep' ? `
+          <button class="ch0-btn" id="ch0Btn">
+            <span>🛠️ 直达《第 0 章：零基础 5 分钟底座扫盲》</span>
+            <span>阅读 →</span>
+          </button>
+        ` : ''}
+
+        <div class="sec-label">🎨 切换前端视觉模板（Alt + 1~5）</div>
         <div class="list">
           ${TEMPLATES.map((t) => {
             const isAct = t.id === currentId;
             return `
               <button class="item ${isAct ? 'active' : ''}" data-id="${t.id}" data-file="${t.file}">
                 <div class="item-left">
-                  <div class="swatches">
-                    <div class="sw-row">
-                      <span class="dot" style="background:${t.colors[0]}"></span>
-                      <span class="dot" style="background:${t.colors[1]}"></span>
-                    </div>
+                  <div class="sw-row">
+                    <span class="dot" style="background:${t.colors[0]}"></span>
+                    <span class="dot" style="background:${t.colors[1]}"></span>
                   </div>
                   <div style="min-width:0">
                     <div class="item-name">${t.id}. ${t.name}</div>
@@ -366,7 +517,7 @@
             `;
           }).join('')}
         </div>
-        <div class="foot-tip">刷题掌握进度在 5 套界面间实时互通，浏览器会自动记住你的偏好风格</div>
+        <div class="foot-tip">所有设备的偏好版本、主题皮肤与刷题掌握进度均自动记忆</div>
       </div>
     `;
 
@@ -374,13 +525,14 @@
     const panel = shadow.getElementById('panel');
     const bd = shadow.getElementById('bd');
     const closeBtn = shadow.getElementById('closeBtn');
+    const ch0Btn = shadow.getElementById('ch0Btn');
 
     function setOpen(open) {
       panel.classList.toggle('open', open);
       bd.classList.toggle('open', open);
       trig.classList.toggle('open', open);
       if (open) {
-        localStorage.setItem('ai_iv_seen_switcher', '1');
+        localStorage.setItem('ai_iv_seen_switcher_v2', '1');
         const pdot = shadow.getElementById('pdot');
         if (pdot) pdot.remove();
       }
@@ -389,6 +541,27 @@
     trig.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
     bd.addEventListener('click', () => setOpen(false));
     closeBtn.addEventListener('click', () => setOpen(false));
+
+    if (ch0Btn) {
+      ch0Btn.addEventListener('click', () => {
+        setOpen(false);
+        openAndScrollToChapterZero();
+      });
+    }
+
+    shadow.querySelectorAll('.ed-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetEd = btn.dataset.ed;
+        if (targetEd === currentEdition) {
+          setOpen(false);
+          return;
+        }
+        localStorage.setItem('ai_iv_edition', targetEd);
+        const qHash = findCurrentQuestionHash();
+        if (qHash) history.replaceState(null, '', qHash);
+        location.reload();
+      });
+    });
 
     function switchToTemplate(targetId) {
       const tpl = TEMPLATES.find((x) => x.id === String(targetId));
@@ -399,7 +572,6 @@
         return;
       }
       const qHash = findCurrentQuestionHash();
-      // Compute target URL cleanly relative to current directory
       const dir = location.pathname.replace(/[^/]*$/, '');
       const destFile = tpl.id === '1' ? 'index.html' : tpl.file;
       location.href = dir + destFile + qHash;
@@ -409,7 +581,6 @@
       btn.addEventListener('click', () => switchToTemplate(btn.dataset.id));
     });
 
-    // Desktop keyboard shortcut Alt+1 .. Alt+5
     window.addEventListener('keydown', (e) => {
       if (e.altKey && ['1', '2', '3', '4', '5'].includes(e.key)) {
         e.preventDefault();
@@ -457,17 +628,36 @@
   }
 
   function renderInline(title) {
-    let s = escapeHtml(title);
-    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-    s = s.replace(/\$([^\$]+)\$/g, (_, tex) => {
+    const codes = [];
+    const maths = [];
+    let text = String(title || '').replace(/\\\$/g, '@@ESCAPEDDOLLAR@@');
+
+    text = text.replace(/`([^`]+)`/g, (_, c) => {
+      const id = codes.length;
+      codes.push(c);
+      return `@@ICODE${id}@@`;
+    });
+
+    text = text.replace(/\$([^\$]+)\$/g, (_, tex) => {
+      const id = maths.length;
+      maths.push(tex.trim());
+      return `@@IMATH${id}@@`;
+    });
+
+    let html = escapeHtml(text);
+
+    html = html.replace(/@@ICODE(\d+)@@/g, (_, idx) => `<code>${escapeHtml(codes[Number(idx)])}</code>`);
+    html = html.replace(/@@IMATH(\d+)@@/g, (_, idx) => {
+      const tex = maths[Number(idx)];
       if (window.katex) {
         try {
           return window.katex.renderToString(tex, { displayMode: false, throwOnError: false, strict: false });
         } catch (e) {}
       }
-      return tex;
+      return escapeHtml(tex);
     });
-    return s;
+
+    return html.replace(/@@ESCAPEDDOLLAR@@/g, '$');
   }
 
   function renderMarkdownSafe(md) {
@@ -512,7 +702,7 @@
         const labels = {
           important: '核心要点',
           tip: '备考锦囊',
-          note: '补充说明',
+          note: '分册导读',
           warning: '注意事项',
           caution: '高危警示'
         };
@@ -628,7 +818,7 @@
           const subRegex = /^#####\s+([^\n]+)/gm;
           const subMatches = [...fuBlock.matchAll(subRegex)];
           subMatches.forEach((sm, si) => {
-            const fuTitle = sm[1].trim();
+            const fuTitle = sm[1].replace(/^🔥\s*/, '').trim();
             const sStart = sm.index + sm[0].length;
             const sEnd = si + 1 < subMatches.length ? subMatches[si + 1].index : fuBlock.length;
             const fuBody = fuBlock.slice(sStart, sEnd).replace(/\n---\s*$/, '').trim();
@@ -668,6 +858,7 @@
     });
 
     return {
+      edition: getActiveEdition(),
       introHtml: renderMarkdownSafe(introMd),
       outroHtml: renderMarkdownSafe(outroMd),
       modules,
@@ -682,6 +873,15 @@
   } else {
     mountGlobalTemplateSwitcher();
   }
+
+  // Handle clicks on internal #intro links inside markdown (e.g. "请先阅读第 0 章：零基础核心底座扫盲")
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href="#intro"]');
+    if (a) {
+      e.preventDefault();
+      openAndScrollToChapterZero();
+    }
+  });
 
   window.InterviewEngine = {
     async init() {
@@ -711,15 +911,23 @@
             )
       ]);
       if (!cachedData) {
-        cachedData = parseAll(window.INTERVIEW_MD || '');
+        const activeMd =
+          getActiveEdition() === 'concise' && window.INTERVIEW_MD_CONCISE
+            ? window.INTERVIEW_MD_CONCISE
+            : window.INTERVIEW_MD_DEEP || window.INTERVIEW_MD || '';
+        cachedData = parseAll(activeMd);
       }
-      // Restore deep-link hash scroll (#q-N) smoothly after template DOM settles
-      if (/^#q-\d+$/.test(location.hash)) {
-        setTimeout(() => {
+
+      setTimeout(() => {
+        upgradeIntroLabelsForDeepEdition();
+        if (location.hash === '#intro') {
+          openAndScrollToChapterZero();
+        } else if (/^#q-\d+$/.test(location.hash)) {
           const target = document.querySelector(location.hash);
           if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 180);
-      }
+        }
+      }, 180);
+
       return cachedData;
     },
 
