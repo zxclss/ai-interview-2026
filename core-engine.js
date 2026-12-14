@@ -1,10 +1,29 @@
 /**
- * Shared Core Parser, Math/Mermaid Renderer & Global 5-Template + Dual-Edition Switcher
- * Supports both:
- *  - 'deep' (Default): 1 Foundation Guide (Chapter 0) + 4 Deep-Dive Volumes (4-Stage Progressive Explanations)
- *  - 'concise': Rapid Pre-Interview Cheat-Sheet Edition
+ * Unified Multi-Track Interview Hub Engine (core-engine.js v3)
+ * Powers all 5 responsive templates (Desktop / Tablet / Mobile) in a single GitHub Pages repo:
+ *  - Track 'rcf' (Default): 散爆《逆向坍塌：F》(Rc:F) UE客户端开发（关卡&AI向）100题 + 岗位&简历深度匹配分析
+ *  - Track 'ai': 2026 AI 大模型算法 & Infra 高频 20 母题 (80+ 追问, 支持四阶精讲版 / 考前速背版)
  */
 (function () {
+  const TRACKS = [
+    {
+      id: 'rcf',
+      shortBadge: '散爆 Rc:F',
+      icon: '🎮',
+      name: '散爆《逆向坍塌：F》UE5 关卡&AI 100 题',
+      pillLabel: '🎮 散爆 Rc:F · UE5关卡&AI (100题)',
+      desc: '岗位&简历深度匹配报告 + 60题雷火项目深挖 + 40题PCG/动态事件/UE5核心'
+    },
+    {
+      id: 'ai',
+      shortBadge: 'AI 大模型',
+      icon: '🤖',
+      name: '2026 AI 大模型 & Infra 高频 20 母题',
+      pillLabel: '🤖 AI 大模型 & Infra (20母题)',
+      desc: '第0章零基础底座导论 + 四阶精讲/速背双版本 + 60+深水区连环追问'
+    }
+  ];
+
   const TEMPLATES = [
     {
       id: '1',
@@ -48,11 +67,41 @@
     }
   ];
 
+  function getActiveTrack() {
+    try {
+      const params = new URLSearchParams(location.search);
+      const qTrack = (params.get('track') || '').toLowerCase();
+      if (qTrack === 'rcf' || qTrack === 'ai') {
+        localStorage.setItem('ai_iv_track', qTrack);
+        return qTrack;
+      }
+      const saved = localStorage.getItem('ai_iv_track');
+      if (saved === 'ai' || saved === 'rcf') return saved;
+    } catch (e) {}
+    return 'rcf';
+  }
+
   function getActiveEdition() {
     try {
       return localStorage.getItem('ai_iv_edition') === 'concise' ? 'concise' : 'deep';
     } catch (e) {
       return 'deep';
+    }
+  }
+
+  function switchTrack(targetTrack) {
+    if (targetTrack !== 'rcf' && targetTrack !== 'ai') return;
+    const current = getActiveTrack();
+    try {
+      localStorage.setItem('ai_iv_track', targetTrack);
+    } catch (e) {}
+    const url = new URL(location.href);
+    url.searchParams.set('track', targetTrack);
+    url.hash = '';
+    if (targetTrack === current && location.search.includes('track=' + targetTrack)) {
+      location.reload();
+    } else {
+      location.href = url.toString();
     }
   }
 
@@ -79,14 +128,15 @@
     return bestId || (/^#q-\d+$/.test(location.hash) ? location.hash : '');
   }
 
-  function openAndScrollToChapterZero() {
-    // Expand any collapsible intro section across all 5 templates and scroll to it
+  function openAndScrollToIntro() {
     const candidates = [
+      document.getElementById('introPanel'),
       document.getElementById('introDetails'),
       document.getElementById('introFold'),
       document.getElementById('intro'),
       document.getElementById('introBody'),
-      document.getElementById('introContent')
+      document.getElementById('introContent'),
+      document.getElementById('guides')
     ];
     let targetEl = null;
     for (const el of candidates) {
@@ -98,9 +148,14 @@
       if (childDetails) childDetails.open = true;
       if (!targetEl) targetEl = el;
     }
-    // Also check custom fold components (e.g., template-1 .fold)
     document.querySelectorAll('details, .fold').forEach((d) => {
-      if (d.textContent && (d.textContent.includes('导言') || d.textContent.includes('第 0 章'))) {
+      if (
+        d.textContent &&
+        (d.textContent.includes('导言') ||
+          d.textContent.includes('第 0 章') ||
+          d.textContent.includes('必读总纲') ||
+          d.textContent.includes('深度匹配'))
+      ) {
         if (d.tagName === 'DETAILS') d.open = true;
         d.classList.add('open', 'is-open');
         const btn = d.querySelector('button[aria-expanded="false"]');
@@ -112,29 +167,375 @@
     if (targetEl) {
       setTimeout(() => {
         targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
+        if (window.InterviewEngine && typeof window.InterviewEngine.renderMermaid === 'function') {
+          const isDarkBg = getComputedStyle(document.body).backgroundColor.match(/\d+/g);
+          const lum = isDarkBg ? (Number(isDarkBg[0]) + Number(isDarkBg[1]) + Number(isDarkBg[2])) / 3 : 20;
+          window.InterviewEngine.renderMermaid(lum < 128 ? 'dark' : 'default');
+        }
+      }, 80);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
-  function upgradeIntroLabelsForDeepEdition() {
-    if (getActiveEdition() !== 'deep') return;
+  function mountHeroTrackBar() {
+    if (document.getElementById('iv-hero-track-bar')) return;
+
+    const tplId = detectCurrentTemplateId();
+    let anchor = null;
+    let mode = 'prepend';
+
+    if (tplId === '2') {
+      anchor = document.querySelector('.hero-inner') || document.querySelector('.hero');
+      mode = 'prepend';
+    } else if (tplId === '3') {
+      anchor = document.querySelector('.hero-strip');
+      mode = 'before';
+    } else if (tplId === '4') {
+      anchor = document.querySelector('.hero-copy') || document.querySelector('.hero');
+      mode = 'prepend';
+    } else if (tplId === '5') {
+      anchor = document.querySelector('#app .hero') || document.querySelector('.hero');
+      mode = 'before';
+    } else {
+      anchor = document.querySelector('.hero');
+      mode = 'prepend';
+    }
+
+    if (!anchor) return;
+
+    const activeTrack = getActiveTrack();
+    const activeEdition = getActiveEdition();
+    const host = document.createElement('div');
+    host.id = 'iv-hero-track-bar';
+    host.style.display = 'block';
+    host.style.width = '100%';
+    host.style.marginBottom = tplId === '3' || tplId === '5' ? '14px' : '16px';
+
+    if (mode === 'before' && anchor.parentNode) {
+      anchor.parentNode.insertBefore(host, anchor);
+    } else {
+      anchor.insertBefore(host, anchor.firstChild);
+    }
+
+    const shadow = host.attachShadow({ mode: 'open' });
+    shadow.innerHTML = `
+      <style>
+        :host {
+          all: initial;
+          display: block;
+          font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .bar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          padding: 7px 9px;
+          border-radius: 14px;
+          background: rgba(15, 23, 42, 0.82);
+          backdrop-filter: blur(14px) saturate(160%);
+          -webkit-backdrop-filter: blur(14px) saturate(160%);
+          border: 1px solid rgba(148, 163, 184, 0.25);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        }
+        .tabs {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 6px;
+        }
+        .tab-label {
+          font-size: 11px;
+          font-weight: 700;
+          color: #94a3b8;
+          padding: 0 4px 0 6px;
+          user-select: none;
+        }
+        .tab {
+          appearance: none;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: rgba(255, 255, 255, 0.05);
+          color: #cbd5e1;
+          font-size: 12.5px;
+          font-weight: 700;
+          padding: 6px 12px;
+          border-radius: 10px;
+          cursor: pointer;
+          transition: all 0.16s ease;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          line-height: 1.25;
+        }
+        .tab:hover {
+          background: rgba(255, 255, 255, 0.12);
+          color: #fff;
+        }
+        .tab.active-rcf {
+          background: linear-gradient(135deg, #4f46e5, #7c3aed);
+          border-color: rgba(167, 139, 250, 0.7);
+          color: #fff;
+          box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+        }
+        .tab.active-ai {
+          background: linear-gradient(135deg, #0284c7, #059669);
+          border-color: rgba(52, 211, 153, 0.65);
+          color: #fff;
+          box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+        }
+        .action-btn {
+          appearance: none;
+          border: 1px dashed rgba(251, 191, 36, 0.55);
+          background: rgba(245, 158, 11, 0.14);
+          color: #fde68a;
+          font-size: 12px;
+          font-weight: 700;
+          padding: 6px 11px;
+          border-radius: 10px;
+          cursor: pointer;
+          transition: all 0.16s ease;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          line-height: 1.25;
+        }
+        .action-btn:hover {
+          background: rgba(245, 158, 11, 0.25);
+          color: #fff;
+        }
+        @media (max-width: 680px) {
+          .bar {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 8px;
+          }
+          .tab-label { display: none; }
+          .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+          }
+          .tab {
+            justify-content: center;
+            font-size: 11.5px;
+            padding: 7px 6px;
+            text-align: center;
+          }
+          .action-btn {
+            justify-content: center;
+            width: 100%;
+          }
+        }
+      </style>
+      <div class="bar" role="navigation" aria-label="多岗位题库切换栏">
+        <div class="tabs">
+          <span class="tab-label">🗂️ 面试专题库：</span>
+          <button type="button" class="tab ${activeTrack === 'rcf' ? 'active-rcf' : ''}" data-track="rcf">
+            <span>🎮 散爆 Rc:F (100题)</span>
+          </button>
+          <button type="button" class="tab ${activeTrack === 'ai' ? 'active-ai' : ''}" data-track="ai">
+            <span>🤖 AI 大模型 (20母题)</span>
+          </button>
+        </div>
+        ${
+          activeTrack === 'rcf'
+            ? `<button type="button" class="action-btn" id="jumpIntroBtn">📊 展开《散爆 Rc:F 岗位拆解 &amp; 简历匹配分析》→</button>`
+            : `<button type="button" class="action-btn" id="jumpIntroBtn">🛠️ 直达《${activeEdition === 'deep' ? '第 0 章：零基础底座扫盲' : '全景知识导言'}》→</button>`
+        }
+      </div>
+    `;
+
+    shadow.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-track');
+        if (t && t !== activeTrack) switchTrack(t);
+      });
+    });
+
+    const jumpBtn = shadow.getElementById('jumpIntroBtn');
+    if (jumpBtn) {
+      jumpBtn.addEventListener('click', () => openAndScrollToIntro());
+    }
+  }
+
+  function applyTrackBranding(parsedData) {
+    const activeTrack = getActiveTrack();
+    mountHeroTrackBar();
+
+    if (activeTrack === 'ai') {
+      if (getActiveEdition() === 'deep') {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        const toUpdate = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.nodeValue && node.nodeValue.includes('导言 & 全景知识图谱')) {
+            toUpdate.push(node);
+          } else if (node.nodeValue && node.nodeValue.trim() === '导言与全景知识图谱') {
+            toUpdate.push(node);
+          }
+        }
+        toUpdate.forEach((n) => {
+          n.nodeValue = n.nodeValue
+            .replace('导言 & 全景知识图谱', '🛠️ 第 0 章：零基础 5 分钟底座扫盲 & 四卷总导航')
+            .replace('导言与全景知识图谱', '🛠️ 第 0 章：零基础 5 分钟底座扫盲 & 四卷总导航');
+        });
+      }
+      return;
+    }
+
+    // Branding adaptation for Track 'rcf' (散爆《逆向坍塌：F》UE5 关卡&AI 100题)
+    document.title = '散爆《逆向坍塌：F》UE5客户端（关卡&AI向）100道定制面试题与深度题解';
+
+    const totalQ = (parsedData && parsedData.questions && parsedData.questions.length) || 100;
+    const totalMod = (parsedData && parsedData.modules && parsedData.modules.length) || 10;
+    const tplId = detectCurrentTemplateId();
+
+    // Update search inputs across all templates
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+      searchInput.setAttribute(
+        'placeholder',
+        '搜索 StateTree、MassEntity、3D SVO、Attack Token、PCG、GOAP、UMG…'
+      );
+    }
+
+    // Upgrade Intro section titles across all templates
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-    const toUpdate = [];
+    const textUpdates = [];
     while (walker.nextNode()) {
-      const node = walker.currentNode;
-      if (node.nodeValue && node.nodeValue.includes('导言 & 全景知识图谱')) {
-        toUpdate.push(node);
-      } else if (node.nodeValue && node.nodeValue.trim() === '导言与全景知识图谱') {
-        toUpdate.push(node);
+      const n = walker.currentNode;
+      const v = n.nodeValue || '';
+      if (
+        v.includes('导言 & 全景知识图谱') ||
+        v.trim() === '导言与全景知识图谱' ||
+        v.includes('01 — 20') ||
+        v.includes('四大模块 · Bento 快捷导航') ||
+        v.includes('高频 20 题 · 深水区追问') ||
+        v.includes('20 题闯关地图')
+      ) {
+        textUpdates.push(n);
       }
     }
-    toUpdate.forEach((n) => {
+    textUpdates.forEach((n) => {
       n.nodeValue = n.nodeValue
-        .replace('导言 & 全景知识图谱', '🛠️ 第 0 章：零基础 5 分钟底座扫盲 & 四卷总导航')
-        .replace('导言与全景知识图谱', '🛠️ 第 0 章：零基础 5 分钟底座扫盲 & 四卷总导航');
+        .replace('导言 & 全景知识图谱', '📊 必读总纲：散爆《逆向坍塌：F》岗位深度拆解、简历匹配矩阵与社招策略')
+        .replace('导言与全景知识图谱', '📊 必读总纲：散爆《逆向坍塌：F》岗位深度拆解、简历匹配矩阵与社招策略')
+        .replace('01 — 20', '01 — ' + totalQ)
+        .replace('四大模块 · Bento 快捷导航', '十大模块 · Bento 快捷导航')
+        .replace('高频 20 题 · 深水区追问', '定制 100 题 · 深度工程题解')
+        .replace('20 题闯关地图', totalQ + ' 题闯关地图');
     });
+
+    if (tplId === '1') {
+      const eyebrow = document.querySelector('.hero .eyebrow');
+      if (eyebrow) eyebrow.innerHTML = '<span class="eyebrow-dot"></span>2026 · MICA TEAM · 散爆《逆向坍塌：F》社招专项';
+      const h1 = document.querySelector('.hero h1');
+      if (h1) h1.innerHTML = '<span class="gradient">散爆 Rc:F（关卡&amp;AI向）</span><br />100 道定制面试题与深度题解';
+      const lead = document.querySelector('.hero-lead');
+      if (lead) {
+        lead.textContent =
+          '60% 网易雷火《界外狂潮》简历项目极限深挖（Q1–Q60） + 40%《逆向坍塌：F》PCG 关卡生成、动态事件导演、GOAP 与 UE5 客户端核心（Q61–Q100）。开启自测模式，手机/电脑随时刷题。';
+      }
+      const fuNote = document.getElementById('statFollowups');
+      if (fuNote) {
+        fuNote.textContent = '60题简历深挖 · 40题岗位与UE5架构';
+        const card = fuNote.closest('.stat-card');
+        if (card) {
+          const lbl = card.querySelector('.stat-label');
+          const val = card.querySelector('.stat-value');
+          if (lbl) lbl.textContent = 'RESUME : JD';
+          if (val) val.textContent = '60:40';
+        }
+      }
+      const footerFirst = document.querySelector('.footer span:first-child');
+      if (footerFirst) {
+        footerFirst.innerHTML = '<strong>散爆《逆向坍塌：F》UE5 关卡&amp;AI 题库</strong> · 100 定制题 / 附深度匹配分析';
+      }
+      const brandStrong = document.querySelector('.topbar strong, .brand strong');
+      if (brandStrong && brandStrong.textContent.includes('AI')) {
+        brandStrong.textContent = '散爆 Rc:F · UE5 关卡&AI 100题';
+      }
+    } else if (tplId === '2') {
+      const eb = document.querySelector('.hero .eyebrow span:last-child');
+      if (eb) eb.textContent = '2026 · 散爆网络《逆向坍塌：F》专项 · 纸墨书院精读版';
+      const h1 = document.querySelector('.hero h1');
+      if (h1) {
+        h1.innerHTML =
+          '<span>散爆 Rc:F（关卡&amp;AI向）<em>100 题</em></span>' +
+          '<span><em>60%</em> 简历项目深挖 · <em>40%</em> 岗位与 UE5 架构</span>';
+      }
+      const lede = document.querySelector('.hero-lede');
+      if (lede) {
+        lede.textContent =
+          '针对散爆首款全面转向 UE5 的旗舰新作《逆向坍塌：F》（4人合作 TPS PVE 搜打撤）深度定制。逐题拆解面试官考察意图与工程题解，支持自测背题与多端阅读。';
+      }
+      const secondStat = document.querySelectorAll('.hero-stats .hero-stat')[1];
+      if (secondStat) {
+        const val = secondStat.querySelector('.hero-stat-value');
+        const lbl = secondStat.querySelector('.hero-stat-label');
+        if (val) val.innerHTML = '<span>60:40</span><small>比</small>';
+        if (lbl) lbl.textContent = '简历深挖 : 岗位需求';
+      }
+    } else if (tplId === '3') {
+      const bt = document.querySelector('.brand-title');
+      if (bt) bt.textContent = '散爆《逆向坍塌：F》面试 100 题';
+      const bs = document.querySelector('.brand-subtitle');
+      if (bs) bs.textContent = '60% 雷火简历深挖 + 40% 岗位&UE5架构 · 冲刺牌组闯关';
+      const hk = document.querySelector('.hero-kicker');
+      if (hk) hk.textContent = '⚡ MICA TEAM · RC:F INTERVIEW SPRINT';
+      const ht = document.querySelector('.hero-title');
+      if (ht) ht.textContent = '把 100 道定制真题，练成你的肌肉记忆';
+      const hd = document.querySelector('.hero-desc');
+      if (hd) hd.textContent = '先看面试官提问独立口述，再翻开考察意图与深度工程题解；拿下一题就点亮一颗绿点！';
+      const sf = document.getElementById('statFollowups');
+      if (sf) {
+        sf.textContent = '60:40';
+        const sp = sf.nextElementSibling;
+        if (sp) sp.textContent = '简历:岗位';
+      }
+    } else if (tplId === '4') {
+      const eb = document.querySelector('.hero-eyebrow');
+      if (eb) eb.innerHTML = '<span class="eyebrow-dot"></span>散爆《逆向坍塌：F》社招通关手册';
+      const h1 = document.querySelector('.hero h1');
+      if (h1) h1.innerHTML = '100 道定制真题<br><span class="grad">60% 简历深挖 · 40% 岗位架构</span>';
+      const lead = document.querySelector('.hero-lead');
+      if (lead) {
+        lead.textContent =
+          '从雷火大地图 StateTree / MassEntity / 3D SVO 极限追问，到散爆 Rc:F 的 UE5 PCG、搜打撤动态事件导演与客户端架构，用自测模式把「做过」变成「讲透」。';
+      }
+      const sf = document.getElementById('statFollowups');
+      if (sf) {
+        sf.textContent = '60:40';
+        const sp = sf.nextElementSibling;
+        if (sp) sp.textContent = '简历:岗位';
+      }
+    } else if (tplId === '5') {
+      const tt = document.querySelector('.terminal-title');
+      if (tt) tt.textContent = 'zsh — ~/interview-hub/micateam-rcf-ue5';
+      const cmd = document.querySelector('.hero-command');
+      if (cmd) {
+        cmd.innerHTML =
+          '<span class="prompt-sign">➜</span> <span class="command">./interview</span> --target micateam-rcf --ue5-level-ai --questions ' +
+          totalQ;
+      }
+      const ht = document.getElementById('heroTitle');
+      if (ht) ht.innerHTML = '散爆《逆向坍塌：F》UE5 关卡&amp;AI <span class="accent">100 题</span>与深度工程题解';
+      const lead = document.querySelector('.hero-lead');
+      if (lead) {
+        lead.textContent =
+          '60% 网易雷火《界外狂潮》简历项目极限深挖（Q1–Q60） + 40% 散爆 Rc:F 岗位需求与 UE5 客户端架构（Q61–Q100）。支持模块过滤、全文检索与 QUIZ 自测遮罩。';
+      }
+      const sf = document.getElementById('statFollowups');
+      if (sf) {
+        sf.textContent = '60:40';
+        const sp = sf.nextElementSibling;
+        if (sp) sp.textContent = 'RESUME:JD';
+      }
+      const sm = document.getElementById('statModules');
+      if (sm) sm.textContent = String(totalMod);
+    }
   }
 
   function mountGlobalTemplateSwitcher() {
@@ -147,13 +548,22 @@
     if (document.getElementById('iv-global-tpl-switcher')) return;
 
     const currentId = detectCurrentTemplateId();
+    const currentTrack = getActiveTrack();
     const currentEdition = getActiveEdition();
     const host = document.createElement('div');
     host.id = 'iv-global-tpl-switcher';
     document.body.appendChild(host);
 
     const shadow = host.attachShadow({ mode: 'open' });
-    const seenHint = localStorage.getItem('ai_iv_seen_switcher_v2') === '1';
+    const seenHint = localStorage.getItem('ai_iv_seen_switcher_v3') === '1';
+
+    const badgeText = currentTrack === 'rcf' ? 'Rc:F' : currentEdition === 'deep' ? '精讲' : '速背';
+    const badgeBg =
+      currentTrack === 'rcf'
+        ? 'linear-gradient(135deg, #4f46e5, #7c3aed)'
+        : currentEdition === 'deep'
+        ? 'linear-gradient(135deg, #059669, #10b981)'
+        : 'linear-gradient(135deg, #d97706, #f59e0b)';
 
     shadow.innerHTML = `
       <style>
@@ -172,27 +582,27 @@
         }
         .trigger {
           appearance: none;
-          border: 1px solid rgba(255, 255, 255, 0.2);
+          border: 1px solid rgba(255, 255, 255, 0.22);
           border-right: none;
-          background: rgba(15, 23, 42, 0.84);
+          background: rgba(15, 23, 42, 0.88);
           backdrop-filter: blur(16px) saturate(180%);
           -webkit-backdrop-filter: blur(16px) saturate(180%);
           color: #f8fafc;
           padding: 10px 9px 10px 11px;
           border-radius: 14px 0 0 14px;
           cursor: pointer;
-          box-shadow: -4px 8px 24px rgba(0, 0, 0, 0.26);
+          box-shadow: -4px 8px 24px rgba(0, 0, 0, 0.3);
           display: flex;
           flex-direction: column;
           align-items: center;
           gap: 4px;
           transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
-          opacity: 0.88;
+          opacity: 0.92;
           user-select: none;
         }
         .trigger:hover, .trigger.open {
           opacity: 1;
-          background: rgba(30, 41, 59, 0.96);
+          background: rgba(30, 41, 59, 0.97);
           transform: translateX(-2px);
         }
         .trigger-icon {
@@ -227,7 +637,7 @@
         .trigger-badge {
           font-size: 9.5px;
           font-weight: 800;
-          background: ${currentEdition === 'deep' ? 'linear-gradient(135deg, #059669, #10b981)' : 'linear-gradient(135deg, #d97706, #f59e0b)'};
+          background: ${badgeBg};
           color: #fff;
           border-radius: 99px;
           padding: 1.5px 5px;
@@ -237,7 +647,7 @@
         .backdrop {
           position: fixed;
           inset: 0;
-          background: rgba(2, 6, 23, 0.45);
+          background: rgba(2, 6, 23, 0.48);
           backdrop-filter: blur(2px);
           -webkit-backdrop-filter: blur(2px);
           z-index: 2147482998;
@@ -255,16 +665,16 @@
           right: 14px;
           top: 50%;
           transform: translateY(-50%) scale(0.96);
-          width: min(346px, calc(100vw - 28px));
+          width: min(356px, calc(100vw - 28px));
           max-height: calc(100vh - 32px);
           overflow-y: auto;
-          background: rgba(15, 23, 42, 0.95);
+          background: rgba(15, 23, 42, 0.96);
           backdrop-filter: blur(24px) saturate(180%);
           -webkit-backdrop-filter: blur(24px) saturate(180%);
           border: 1px solid rgba(255, 255, 255, 0.15);
           border-radius: 20px;
           padding: 15px;
-          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
           z-index: 2147483001;
           color: #f8fafc;
           opacity: 0;
@@ -320,6 +730,48 @@
           color: #94a3b8;
           margin: 4px 0 7px;
           letter-spacing: 0.3px;
+        }
+
+        .track-list {
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+          margin-bottom: 11px;
+        }
+        .track-btn {
+          appearance: none;
+          width: 100%;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: rgba(255, 255, 255, 0.04);
+          border-radius: 12px;
+          padding: 9px 11px;
+          color: #cbd5e1;
+          text-align: left;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+        .track-btn:hover {
+          background: rgba(255, 255, 255, 0.1);
+          color: #fff;
+        }
+        .track-btn.active {
+          background: rgba(99, 102, 241, 0.22);
+          border-color: #818cf8;
+          color: #fff;
+          box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35) inset;
+        }
+        .track-top {
+          font-size: 12.5px;
+          font-weight: 700;
+          margin-bottom: 3px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .track-desc {
+          font-size: 10.5px;
+          color: #94a3b8;
+          line-height: 1.38;
         }
 
         .ed-grid {
@@ -461,40 +913,70 @@
 
       <div class="backdrop" id="bd"></div>
       <div class="dock">
-        <button class="trigger" id="trig" title="切换题库版本(四阶精讲/速背)与 5 套界面风格">
-          <span class="trigger-icon">🎨${seenHint ? '' : '<span class="pulse-dot" id="pdot"></span>'}</span>
-          <span class="trigger-label">风格·版本</span>
-          <span class="trigger-badge">${currentEdition === 'deep' ? '精讲' : '速背'}</span>
+        <button class="trigger" id="trig" title="切换面试岗位题库与 5 套界面风格">
+          <span class="trigger-icon">🗂️${seenHint ? '' : '<span class="pulse-dot" id="pdot"></span>'}</span>
+          <span class="trigger-label">题库·风格</span>
+          <span class="trigger-badge">${badgeText}</span>
         </button>
       </div>
 
-      <div class="panel" id="panel" role="dialog" aria-label="切换内容版本与界面风格">
+      <div class="panel" id="panel" role="dialog" aria-label="切换面试题库与界面风格">
         <div class="panel-head">
           <div class="panel-title">
-            <span>⚙️ 题库版本 &amp; 界面风格</span>
-            <span class="m4-tag">双版本 · 5皮肤</span>
+            <span>🗂️ 多岗位题库中心</span>
+            <span class="m4-tag">双专题 · 5皮肤</span>
           </div>
           <button class="close-btn" id="closeBtn" aria-label="关闭">✕</button>
         </div>
 
-        <div class="sec-label">📚 内容版本切换（20题进度互通）</div>
-        <div class="ed-grid">
-          <button class="ed-btn ${currentEdition === 'deep' ? 'active' : ''}" data-ed="deep">
-            <div class="ed-name"><span>🌱 四阶精讲版</span><span>${currentEdition === 'deep' ? '✓' : ''}</span></div>
-            <div class="ed-desc">第0章零基础导论 + 4大卷算例与零跳步证明</div>
-          </button>
-          <button class="ed-btn ${currentEdition === 'concise' ? 'active' : ''}" data-ed="concise">
-            <div class="ed-name"><span>⚡ 考前速背版</span><span>${currentEdition === 'concise' ? '✓' : ''}</span></div>
-            <div class="ed-desc">高频标准答案与60+追问要点速查</div>
-          </button>
+        <div class="sec-label">🎯 切换面试岗位专题（刷题掌握进度各自独立）</div>
+        <div class="track-list">
+          ${TRACKS.map((tr) => {
+            const isAct = tr.id === currentTrack;
+            return `
+              <button class="track-btn ${isAct ? 'active' : ''}" data-track="${tr.id}">
+                <div class="track-top">
+                  <span>${tr.icon} ${tr.name}</span>
+                  <span>${isAct ? '当前 ✓' : '切换 →'}</span>
+                </div>
+                <div class="track-desc">${tr.desc}</div>
+              </button>
+            `;
+          }).join('')}
         </div>
 
-        ${currentEdition === 'deep' ? `
-          <button class="ch0-btn" id="ch0Btn">
-            <span>🛠️ 直达《第 0 章：零基础 5 分钟底座扫盲》</span>
-            <span>阅读 →</span>
-          </button>
-        ` : ''}
+        ${
+          currentTrack === 'rcf'
+            ? `
+              <button class="ch0-btn" id="ch0Btn">
+                <span>📊 直达《散爆 Rc:F 岗位拆解 &amp; 简历匹配分析》</span>
+                <span>阅读 →</span>
+              </button>
+            `
+            : `
+              <div class="sec-label">📚 AI 题库版本切换（20题进度互通）</div>
+              <div class="ed-grid">
+                <button class="ed-btn ${currentEdition === 'deep' ? 'active' : ''}" data-ed="deep">
+                  <div class="ed-name"><span>🌱 四阶精讲版</span><span>${currentEdition === 'deep' ? '✓' : ''}</span></div>
+                  <div class="ed-desc">第0章零基础导论 + 4大卷算例与零跳步证明</div>
+                </button>
+                <button class="ed-btn ${currentEdition === 'concise' ? 'active' : ''}" data-ed="concise">
+                  <div class="ed-name"><span>⚡ 考前速背版</span><span>${currentEdition === 'concise' ? '✓' : ''}</span></div>
+                  <div class="ed-desc">高频标准答案与60+追问要点速查</div>
+                </button>
+              </div>
+              ${
+                currentEdition === 'deep'
+                  ? `
+                    <button class="ch0-btn" id="ch0Btn">
+                      <span>🛠️ 直达《第 0 章：零基础 5 分钟底座扫盲》</span>
+                      <span>阅读 →</span>
+                    </button>
+                  `
+                  : ''
+              }
+            `
+        }
 
         <div class="sec-label">🎨 切换前端视觉模板（Alt + 1~5）</div>
         <div class="list">
@@ -517,7 +999,7 @@
             `;
           }).join('')}
         </div>
-        <div class="foot-tip">所有设备的偏好版本、主题皮肤与刷题掌握进度均自动记忆</div>
+        <div class="foot-tip">支持 URL 参数 <code>?track=rcf</code> 或 <code>?track=ai</code> 直接分享到手机/平板</div>
       </div>
     `;
 
@@ -532,7 +1014,9 @@
       bd.classList.toggle('open', open);
       trig.classList.toggle('open', open);
       if (open) {
-        localStorage.setItem('ai_iv_seen_switcher_v2', '1');
+        try {
+          localStorage.setItem('ai_iv_seen_switcher_v3', '1');
+        } catch (e) {}
         const pdot = shadow.getElementById('pdot');
         if (pdot) pdot.remove();
       }
@@ -545,9 +1029,20 @@
     if (ch0Btn) {
       ch0Btn.addEventListener('click', () => {
         setOpen(false);
-        openAndScrollToChapterZero();
+        openAndScrollToIntro();
       });
     }
+
+    shadow.querySelectorAll('.track-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetTrack = btn.dataset.track;
+        if (targetTrack === currentTrack) {
+          setOpen(false);
+          return;
+        }
+        switchTrack(targetTrack);
+      });
+    });
 
     shadow.querySelectorAll('.ed-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -574,7 +1069,8 @@
       const qHash = findCurrentQuestionHash();
       const dir = location.pathname.replace(/[^/]*$/, '');
       const destFile = tpl.id === '1' ? 'index.html' : tpl.file;
-      location.href = dir + destFile + qHash;
+      const searchStr = '?track=' + getActiveTrack() + (tpl.id === '1' ? '&tpl=1' : '');
+      location.href = dir + destFile + searchStr + qHash;
     }
 
     shadow.querySelectorAll('.item').forEach((btn) => {
@@ -610,6 +1106,7 @@
       s.src = primary;
       s.onload = () => resolve(true);
       s.onerror = () => {
+        if (!backup) return resolve(false);
         const b = document.createElement('script');
         b.src = backup;
         b.onload = () => resolve(true);
@@ -703,7 +1200,7 @@
           important: '核心要点',
           tip: '备考锦囊',
           note: '分册导读',
-          warning: '注意事项',
+          warning: '风险防御',
           caution: '高危警示'
         };
         const bodyMd = ((firstLine ? firstLine + '\n' : '') + restLines.replace(/^>[ \t]?/gm, '')).trim();
@@ -771,7 +1268,7 @@
 
     const modules = [];
     const allQuestions = [];
-    const modRegex = /^##\s+(模块[一二三四][^\n]*)/gm;
+    const modRegex = /^##\s+(模块[一二三四五六七八九十]+[^\n]*)/gm;
     const modMatches = [...bodyMd.matchAll(modRegex)];
 
     modMatches.forEach((m, i) => {
@@ -833,7 +1330,7 @@
 
         const qObj = {
           num: qNum,
-          numPad: String(qNum).padStart(2, '0'),
+          numPad: qNum < 100 ? String(qNum).padStart(2, '0') : String(qNum),
           id: 'q-' + qNum,
           modId,
           modShort,
@@ -858,6 +1355,7 @@
     });
 
     return {
+      track: getActiveTrack(),
       edition: getActiveEdition(),
       introHtml: renderMarkdownSafe(introMd),
       outroHtml: renderMarkdownSafe(outroMd),
@@ -874,23 +1372,32 @@
     mountGlobalTemplateSwitcher();
   }
 
-  // Handle clicks on internal #intro links inside markdown (e.g. "请先阅读第 0 章：零基础核心底座扫盲")
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href="#intro"]');
     if (a) {
       e.preventDefault();
-      openAndScrollToChapterZero();
+      openAndScrollToIntro();
     }
   });
 
+  function getMasteredStorageKey() {
+    return getActiveTrack() === 'rcf' ? 'ai_iv_mastered_rcf' : 'ai_iv_mastered';
+  }
+
   window.InterviewEngine = {
+    getTrack: getActiveTrack,
+    switchTrack,
+
     async init() {
       mountGlobalTemplateSwitcher();
+      const activeTrack = getActiveTrack();
+
       loadCss(
         'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css',
         'https://unpkg.com/katex@0.16.9/dist/katex.min.css'
       );
-      await Promise.all([
+
+      const tasks = [
         window.marked
           ? Promise.resolve(true)
           : loadScript(
@@ -909,29 +1416,44 @@
               'https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js',
               'https://unpkg.com/mermaid@10.9.1/dist/mermaid.min.js'
             )
-      ]);
+      ];
+
+      if (activeTrack === 'rcf' && !window.INTERVIEW_MD_RCF) {
+        tasks.push(loadScript('data-rcf.js?v=3', './data-rcf.js'));
+      }
+
+      await Promise.all(tasks);
+
       if (!cachedData) {
-        const activeMd =
-          getActiveEdition() === 'concise' && window.INTERVIEW_MD_CONCISE
-            ? window.INTERVIEW_MD_CONCISE
-            : window.INTERVIEW_MD_DEEP || window.INTERVIEW_MD || '';
+        let activeMd = '';
+        if (activeTrack === 'rcf') {
+          activeMd = window.INTERVIEW_MD_RCF || '';
+        } else {
+          activeMd =
+            getActiveEdition() === 'concise' && window.INTERVIEW_MD_CONCISE
+              ? window.INTERVIEW_MD_CONCISE
+              : window.INTERVIEW_MD_DEEP || window.INTERVIEW_MD || '';
+        }
         cachedData = parseAll(activeMd);
       }
 
       setTimeout(() => {
-        upgradeIntroLabelsForDeepEdition();
+        applyTrackBranding(cachedData);
         if (location.hash === '#intro') {
-          openAndScrollToChapterZero();
+          openAndScrollToIntro();
         } else if (/^#q-\d+$/.test(location.hash)) {
           const target = document.querySelector(location.hash);
           if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      }, 180);
+      }, 60);
+
+      setTimeout(() => applyTrackBranding(cachedData), 260);
 
       return cachedData;
     },
 
     async renderMermaid(theme) {
+      applyTrackBranding(cachedData);
       if (!window.mermaid) return;
       document.querySelectorAll('.mermaid[data-src]').forEach((el) => {
         el.removeAttribute('data-processed');
@@ -951,7 +1473,7 @@
 
     getMastered() {
       try {
-        return JSON.parse(localStorage.getItem('ai_iv_mastered') || '{}');
+        return JSON.parse(localStorage.getItem(getMasteredStorageKey()) || '{}');
       } catch (e) {
         return {};
       }
@@ -961,7 +1483,9 @@
       const m = this.getMastered();
       if (m[num]) delete m[num];
       else m[num] = true;
-      localStorage.setItem('ai_iv_mastered', JSON.stringify(m));
+      try {
+        localStorage.setItem(getMasteredStorageKey(), JSON.stringify(m));
+      } catch (e) {}
       return !!m[num];
     }
   };

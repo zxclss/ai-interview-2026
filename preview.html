@@ -248,10 +248,10 @@
       const target = document.querySelector(`.tpl-btn[data-id="${id}"]`) || tabs[0];
       tabs.forEach((b) => b.classList.remove('active'));
       target.classList.add('active');
-      const src = target.dataset.src;
+      const src = target.dataset.src + location.search;
       frame.src = src;
       openDirect.href = src;
-      history.replaceState(null, '', '#' + target.dataset.id);
+      history.replaceState(null, '', location.search + '#' + target.dataset.id);
     }
 
     tabs.forEach((btn) => {

@@ -1,7 +1,16 @@
-# AI 岗位高频面试 20 题：零基础由浅入深·严谨精讲总手册
+# 🗂️ 多岗位技术面试交互刷题中心（UE5 游戏客户端&AI + AI 大模型&Infra）
 
-> 🌐 **在线交互刷题版（支持手机/电脑、5套主题皮肤切换、自测折叠背题 & 双版本切换）**：https://zxclss.github.io/ai-interview-2026/
-> ⚡ **考前 30 分钟速背精粹版 Markdown**：[handbook_concise.md](./handbook_concise.md)
+> 🌐 **在线多端刷题入口（支持手机/平板/电脑自适应、5套视觉主题切换、自测折叠背题 & 抽认卡闯关）**：
+> - 🎮 **专题一（默认）：散爆网络《逆向坍塌：F》(Rc:F) · UE5 客户端（关卡&AI向）100 题 + 岗位匹配深度分析**
+>   👉 https://zxclss.github.io/ai-interview-2026/?track=rcf
+>   - 📄 离线 Markdown 归档：[01_岗位与简历深度匹配分析.md](./rcf/01_岗位与简历深度匹配分析.md) ｜ [02_简历项目深度拷问60题.md](./rcf/02_简历项目深度拷问60题.md) ｜ [03_岗位需求与UE5客户端核心40题.md](./rcf/03_岗位需求与UE5客户端核心40题.md)
+> - 🤖 **专题二：2026 AI 大模型算法 & Infra 高频面试 20 母题（80+ 连环追问，支持四阶精讲版 / 考前速背版）**
+>   👉 https://zxclss.github.io/ai-interview-2026/?track=ai
+>   - ⚡ 考前 30 分钟速背精粹版 Markdown：[handbook_concise.md](./handbook_concise.md)
+
+---
+
+## 专题二导论：AI 岗位高频面试 20 题（零基础由浅入深·严谨精讲总手册）
 
 > [!IMPORTANT]
 > **升级版编写准则（拒绝跳步黑话，兼顾“小白秒懂”与“数学/工程极致严谨”）**
