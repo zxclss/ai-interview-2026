@@ -1,12 +1,13 @@
 /**
- * Unified Multi-Track Interview Hub Engine (core-engine.js v4)
+ * Unified Multi-Track Interview Hub Engine (core-engine.js v5)
  * Powers all 5 responsive templates (Desktop / Tablet / Mobile) in a single GitHub Pages repo:
  *  - Track 'rcf' (Default): 散爆《逆向坍塌：F》(Rc:F) UE客户端开发（关卡&AI向）100题 + 岗位&简历深度匹配分析
- *  - Track 'ai': 2026 AI 大模型算法 & Infra 高频 20 母题 (80+ 追问, 支持四阶精讲版 / 考前速背版)
  *  - Track 'ue107': UE / C++ / Lua 游戏客户端通用真题 107 题（原卷 102 题 + GAS 补充 5 题，大白话精解）
+ *  - Track 'gameaipro': 《Game AI Pro》核心 18 章精读与 1:1 中英对照知识库（HTN / 单体&群体怪物 / NPC协战）
+ *  - Track 'ai': 2026 AI 大模型算法 & Infra 高频 20 母题 (80+ 追问, 支持四阶精讲版 / 考前速背版)
  */
 (function () {
-  const VALID_TRACKS = ['rcf', 'ai', 'ue107'];
+  const VALID_TRACKS = ['rcf', 'ai', 'ue107', 'gameaipro'];
 
   const TRACKS = [
     {
@@ -24,6 +25,14 @@
       name: 'UE / C++ / Lua 通用真题 107 题（大白话版）',
       pillLabel: '🔥 UE/C++/Lua 真题 (107题)',
       desc: '原卷102题 + GAS补全5题 · 一句话大白话 + 生活比喻 + 图解避坑 + 口述模板'
+    },
+    {
+      id: 'gameaipro',
+      shortBadge: 'GameAIPro',
+      icon: '🧠',
+      name: '《Game AI Pro》核心 18 章精读与 1:1 双语',
+      pillLabel: '🧠 Game AI Pro (18章双语)',
+      desc: 'HTN框架 / 单体&群体怪物表现 / NPC协战 · 免精读速通总结 + 102万字1:1中英对照'
     },
     {
       id: 'ai',
@@ -97,6 +106,14 @@
       return localStorage.getItem('ai_iv_edition') === 'concise' ? 'concise' : 'deep';
     } catch (e) {
       return 'deep';
+    }
+  }
+
+  function getActiveGapEdition() {
+    try {
+      return localStorage.getItem('ai_iv_edition_gap') === 'deep' ? 'deep' : 'concise';
+    } catch (e) {
+      return 'concise';
     }
   }
 
@@ -302,6 +319,12 @@
           color: #fff;
           box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4);
         }
+        .tab.active-gameaipro {
+          background: linear-gradient(135deg, #0d9488, #2563eb);
+          border-color: rgba(45, 212, 191, 0.7);
+          color: #fff;
+          box-shadow: 0 4px 14px rgba(13, 148, 136, 0.4);
+        }
         .actions-wrap {
           display: flex;
           flex-wrap: wrap;
@@ -348,7 +371,7 @@
           .tab-label { display: none; }
           .tabs {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 5px;
           }
           .tab {
@@ -368,12 +391,15 @@
       </style>
       <div class="bar" role="navigation" aria-label="多岗位题库切换栏">
         <div class="tabs">
-          <span class="tab-label">🗂️ 面试专题库：</span>
+          <span class="tab-label">🗂️ 专题库：</span>
           <button type="button" class="tab ${activeTrack === 'rcf' ? 'active-rcf' : ''}" data-track="rcf">
             <span>🎮 散爆 Rc:F (100题)</span>
           </button>
           <button type="button" class="tab ${activeTrack === 'ue107' ? 'active-ue107' : ''}" data-track="ue107">
             <span>🔥 UE/C++/Lua (107题)</span>
+          </button>
+          <button type="button" class="tab ${activeTrack === 'gameaipro' ? 'active-gameaipro' : ''}" data-track="gameaipro">
+            <span>🧠 Game AI Pro (18章)</span>
           </button>
           <button type="button" class="tab ${activeTrack === 'ai' ? 'active-ai' : ''}" data-track="ai">
             <span>🤖 AI 大模型 (20母题)</span>
@@ -386,6 +412,9 @@
             : activeTrack === 'ue107'
             ? `<button type="button" class="action-btn" id="jumpIntroBtn">📖 导读 &amp; 3处原卷勘误 →</button>
                <a class="action-btn action-standalone" href="./ue-107/">⚡ 独立精读/速刷版 ↗</a>`
+            : activeTrack === 'gameaipro'
+            ? `<button type="button" class="action-btn" id="jumpIntroBtn">🗺️ 四步通关路线 →</button>
+               <a class="action-btn action-standalone" href="./game-ai-pro/">📖 独立双语阅读器（双栏/纯中/速通）↗</a>`
             : `<button type="button" class="action-btn" id="jumpIntroBtn">🛠️ 直达《${activeEdition === 'deep' ? '第 0 章：零基础底座扫盲' : '全景知识导言'}》→</button>`
         }
         </div>
@@ -426,6 +455,157 @@
             .replace('导言 & 全景知识图谱', '🛠️ 第 0 章：零基础 5 分钟底座扫盲 & 四卷总导航')
             .replace('导言与全景知识图谱', '🛠️ 第 0 章：零基础 5 分钟底座扫盲 & 四卷总导航');
         });
+      }
+      return;
+    }
+
+    // Branding adaptation for Track 'gameaipro' (《Game AI Pro》核心 18 章精读与 1:1 双语)
+    if (activeTrack === 'gameaipro') {
+      const gapEd = getActiveGapEdition();
+      document.title = '《Game AI Pro》核心 18 章精读与 1:1 中英对照知识库（HTN / 怪物表现 / NPC协战）';
+      const totalQ = (parsedData && parsedData.questions && parsedData.questions.length) || 18;
+      const totalMod = (parsedData && parsedData.modules && parsedData.modules.length) || 4;
+      const tplId = detectCurrentTemplateId();
+
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.setAttribute(
+          'placeholder',
+          '搜索 HTN、MTR、Expected Effects、功夫圈、往日不再战线、艾莉协战、动画解耦、EQS…'
+        );
+      }
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      const textUpdates = [];
+      while (walker.nextNode()) {
+        const n = walker.currentNode;
+        const v = n.nodeValue || '';
+        if (
+          v.includes('导言 & 全景知识图谱') ||
+          v.trim() === '导言与全景知识图谱' ||
+          v.includes('01 — 20') ||
+          v.includes('高频 20 题 · 深水区追问') ||
+          v.includes('20 题闯关地图')
+        ) {
+          textUpdates.push(n);
+        }
+      }
+      textUpdates.forEach((n) => {
+        n.nodeValue = n.nodeValue
+          .replace('导言 & 全景知识图谱', '🗺️ 必读总纲：《Game AI Pro》四步通关精读路线（含独立四模式双语阅读器入口）')
+          .replace('导言与全景知识图谱', '🗺️ 必读总纲：《Game AI Pro》四步通关精读路线（含独立四模式双语阅读器入口）')
+          .replace('01 — 20', '01 — ' + totalQ)
+          .replace('高频 20 题 · 深水区追问', '核心 18 章 · ' + (gapEd === 'deep' ? '精粹总结 + 1:1 中英对照全文' : '免精读高密度速通总结'))
+          .replace('20 题闯关地图', totalQ + ' 章精读地图');
+      });
+
+      if (tplId === '1') {
+        const eyebrow = document.querySelector('.hero .eyebrow');
+        if (eyebrow) eyebrow.innerHTML = '<span class="eyebrow-dot"></span>GAME AI PRO · 18 章 3A 名篇 · HTN / 怪物表现 / NPC 协战';
+        const h1 = document.querySelector('.hero h1');
+        if (h1) h1.innerHTML = '<span class="gradient">《Game AI Pro》核心 18 章</span><br />高密度精粹总结 &amp; 1:1 中英对照';
+        const lead = document.querySelector('.hero-lead');
+        if (lead) {
+          lead.textContent =
+            '聚焦 HTN 与混合决策框架、单体怪物反应与动画解耦、群体怪物围攻与战线调度、NPC 协战四大核心场景。总计 102 万字、89 张原书高清插图，支持免精读速通与 1:1 双语对照无缝切换！';
+        }
+        const fuNote = document.getElementById('statFollowups');
+        if (fuNote) {
+          fuNote.textContent = '89张原书插图 · 24张架构图';
+          const card = fuNote.closest('.stat-card');
+          if (card) {
+            const lbl = card.querySelector('.stat-label');
+            const val = card.querySelector('.stat-value');
+            if (lbl) lbl.textContent = '1:1 双语字数';
+            if (val) val.textContent = '102万';
+          }
+        }
+        const footerFirst = document.querySelector('.footer span:first-child');
+        if (footerFirst) {
+          footerFirst.innerHTML = '<strong>《Game AI Pro》核心 18 章双语知识库</strong> · 支持 5 套模板与 /game-ai-pro/ 独立双栏阅读器';
+        }
+        const brandStrong = document.querySelector('.topbar strong, .brand strong');
+        if (brandStrong && brandStrong.textContent.includes('AI')) {
+          brandStrong.textContent = 'Game AI Pro · 核心 18 章双语精读';
+        }
+      } else if (tplId === '2') {
+        const eb = document.querySelector('.hero .eyebrow span:last-child');
+        if (eb) eb.textContent = 'Game AI Pro 四卷精选 18 章 · 纸墨书院精读版';
+        const h1 = document.querySelector('.hero h1');
+        if (h1) {
+          h1.innerHTML =
+            '<span>《Game AI Pro》精选 <em>18 章</em></span>' +
+            '<span><em>免精读</em>速通总结 · <em>1:1</em> 逐段中英对照</span>';
+        }
+        const lede = document.querySelector('.hero-lede');
+        if (lede) {
+          lede.textContent =
+            '涵盖 HTN 分层任务网络、单体怪物感知与动画关注点分离、突破功夫圈与往日不再小队战线、最后生还者艾莉与 FF15 协战导演。';
+        }
+        const secondStat = document.querySelectorAll('.hero-stats .hero-stat')[1];
+        if (secondStat) {
+          const val = secondStat.querySelector('.hero-stat-value');
+          const lbl = secondStat.querySelector('.hero-stat-label');
+          if (val) val.innerHTML = '<span>102</span><small>万字</small>';
+          if (lbl) lbl.textContent = '89张原图 + 1:1双语';
+        }
+      } else if (tplId === '3') {
+        const bt = document.querySelector('.brand-title');
+        if (bt) bt.textContent = '《Game AI Pro》核心 18 章精读';
+        const bs = document.querySelector('.brand-subtitle');
+        if (bs) bs.textContent = 'HTN / 群怪表现 / NPC协战 · 章节要点闯关';
+        const hk = document.querySelector('.hero-kicker');
+        if (hk) hk.textContent = '🧠 GAME AI PRO · 18 CHAPTERS MASTERCLASS';
+        const ht = document.querySelector('.hero-title');
+        if (ht) ht.textContent = '8 分钟速通一章 3A 游戏 AI 工业级架构';
+        const hd = document.querySelector('.hero-desc');
+        if (hd) hd.textContent = '先看章节定位自测核心设计思路，再翻开 3000 字精粹总结或打开独立双栏双语阅读器沉浸精读！';
+        const sf = document.getElementById('statFollowups');
+        if (sf) {
+          sf.textContent = '89图';
+          const sp = sf.nextElementSibling;
+          if (sp) sp.textContent = '102万字';
+        }
+      } else if (tplId === '4') {
+        const eb = document.querySelector('.hero-eyebrow');
+        if (eb) eb.innerHTML = '<span class="eyebrow-dot"></span>《Game AI Pro》全四卷核心 18 章双语精读';
+        const h1 = document.querySelector('.hero h1');
+        if (h1) h1.innerHTML = '18 篇 3A 游戏 AI 经典<br><span class="grad">速通总结免精读 · 1:1 双语零门槛</span>';
+        const lead = document.querySelector('.hero-lead');
+        if (lead) {
+          lead.textContent =
+            '聚焦 HTN 决策框架、单体与群体怪物表现、NPC 协战四大板块，附独立四模式（速通/上下/左右双栏/纯中文）阅读器入口。';
+        }
+        const sf = document.getElementById('statFollowups');
+        if (sf) {
+          sf.textContent = '89图';
+          const sp = sf.nextElementSibling;
+          if (sp) sp.textContent = '102万字';
+        }
+      } else if (tplId === '5') {
+        const tt = document.querySelector('.terminal-title');
+        if (tt) tt.textContent = 'zsh — ~/interview-hub/game-ai-pro-18';
+        const cmd = document.querySelector('.hero-command');
+        if (cmd) {
+          cmd.innerHTML =
+            '<span class="prompt-sign">➜</span> <span class="command">./game-ai-pro</span> --htn --monster-squad --buddy-ai --chapters ' +
+            totalQ;
+        }
+        const ht = document.getElementById('heroTitle');
+        if (ht) ht.innerHTML = '《Game AI Pro》核心 <span class="accent">18 章</span>精粹总结与 1:1 双语译文';
+        const lead = document.querySelector('.hero-lead');
+        if (lead) {
+          lead.textContent =
+            '涵盖 HTN 规划器、AI 与动画解耦、突破功夫圈、往日不再小队协同、最后生还者感染者/人类/艾莉协战、龙腾世纪效用 BDS 与 FF15 Meta-AI。';
+        }
+        const sf = document.getElementById('statFollowups');
+        if (sf) {
+          sf.textContent = '89 FIGS';
+          const sp = sf.nextElementSibling;
+          if (sp) sp.textContent = '1.02M CHARS';
+        }
+        const sm = document.getElementById('statModules');
+        if (sm) sm.textContent = String(totalMod);
       }
       return;
     }
@@ -747,6 +927,7 @@
     const currentId = detectCurrentTemplateId();
     const currentTrack = getActiveTrack();
     const currentEdition = getActiveEdition();
+    const currentGapEdition = getActiveGapEdition();
     const host = document.createElement('div');
     host.id = 'iv-global-tpl-switcher';
     document.body.appendChild(host);
@@ -759,6 +940,8 @@
         ? 'Rc:F'
         : currentTrack === 'ue107'
         ? 'UE107'
+        : currentTrack === 'gameaipro'
+        ? 'GameAI'
         : currentEdition === 'deep'
         ? '精讲'
         : '速背';
@@ -767,6 +950,8 @@
         ? 'linear-gradient(135deg, #4f46e5, #7c3aed)'
         : currentTrack === 'ue107'
         ? 'linear-gradient(135deg, #ea580c, #f59e0b)'
+        : currentTrack === 'gameaipro'
+        ? 'linear-gradient(135deg, #0d9488, #2563eb)'
         : currentEdition === 'deep'
         ? 'linear-gradient(135deg, #059669, #10b981)'
         : 'linear-gradient(135deg, #d97706, #f59e0b)';
@@ -1129,8 +1314,8 @@
       <div class="panel" id="panel" role="dialog" aria-label="切换面试题库与界面风格">
         <div class="panel-head">
           <div class="panel-title">
-            <span>🗂️ 多岗位题库中心</span>
-            <span class="m4-tag">三专题 · 5皮肤</span>
+            <span>🗂️ 多岗位题库 &amp; 精读中心</span>
+            <span class="m4-tag">四专题 · 5皮肤</span>
           </div>
           <button class="close-btn" id="closeBtn" aria-label="关闭">✕</button>
         </div>
@@ -1167,6 +1352,28 @@
               </button>
               <a class="ch0-btn" href="./ue-107/" style="text-decoration:none;border-color:rgba(251,191,36,0.55);background:rgba(245,158,11,0.14);color:#fde68a;">
                 <span>⚡ 独立专属版（精读 / 速刷 / 自测）</span>
+                <span>打开 ↗</span>
+              </a>
+            `
+            : currentTrack === 'gameaipro'
+            ? `
+              <div class="sec-label">📚 Game AI Pro 总站展示版本（18章进度互通）</div>
+              <div class="ed-grid">
+                <button class="ed-btn ${currentGapEdition === 'concise' ? 'active' : ''}" data-gap-ed="concise">
+                  <div class="ed-name"><span>⚡ 免精读速通版</span><span>${currentGapEdition === 'concise' ? '✓' : ''}</span></div>
+                  <div class="ed-desc">每章3000字核心精粹 + 架构图 + 术语表</div>
+                </button>
+                <button class="ed-btn ${currentGapEdition === 'deep' ? 'active' : ''}" data-gap-ed="deep">
+                  <div class="ed-name"><span>📖 1:1 完整双语版</span><span>${currentGapEdition === 'deep' ? '✓' : ''}</span></div>
+                  <div class="ed-desc">含原书89张插图 + 102万字逐段中英对照</div>
+                </button>
+              </div>
+              <button class="ch0-btn" id="ch0Btn" style="margin-bottom:7px;">
+                <span>🗺️ 直达《四步通关精读路线总纲》</span>
+                <span>阅读 →</span>
+              </button>
+              <a class="ch0-btn" href="./game-ai-pro/" style="text-decoration:none;border-color:rgba(45,212,191,0.6);background:rgba(13,148,136,0.18);color:#99f6e4;">
+                <span>📖 独立沉浸双语阅读器（上下/双栏/纯中文）</span>
                 <span>打开 ↗</span>
               </a>
             `
@@ -1216,7 +1423,7 @@
             `;
           }).join('')}
         </div>
-        <div class="foot-tip">支持 <code>?track=rcf</code> / <code>?track=ue107</code> / <code>?track=ai</code> 或 <a href="./ue-107/" style="color:#7dd3fc;">/ue-107/</a> 直达分享</div>
+        <div class="foot-tip">支持 <code>?track=rcf</code> / <code>?track=ue107</code> / <code>?track=gameaipro</code> / <code>?track=ai</code> 或 <a href="./game-ai-pro/" style="color:#5eead4;">/game-ai-pro/</a> 直达</div>
       </div>
     `;
 
@@ -1261,7 +1468,7 @@
       });
     });
 
-    shadow.querySelectorAll('.ed-btn').forEach((btn) => {
+    shadow.querySelectorAll('.ed-btn[data-ed]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const targetEd = btn.dataset.ed;
         if (targetEd === currentEdition) {
@@ -1269,6 +1476,20 @@
           return;
         }
         localStorage.setItem('ai_iv_edition', targetEd);
+        const qHash = findCurrentQuestionHash();
+        if (qHash) history.replaceState(null, '', qHash);
+        location.reload();
+      });
+    });
+
+    shadow.querySelectorAll('.ed-btn[data-gap-ed]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetEd = btn.dataset.gapEd;
+        if (targetEd === currentGapEdition) {
+          setOpen(false);
+          return;
+        }
+        localStorage.setItem('ai_iv_edition_gap', targetEd);
         const qHash = findCurrentQuestionHash();
         if (qHash) history.replaceState(null, '', qHash);
         location.reload();
@@ -1497,7 +1718,7 @@
       const end = i + 1 < modMatches.length ? modMatches[i + 1].index : bodyMd.length;
       const modContent = bodyMd.slice(start, end);
 
-      const qRegex = /^###\s+第\s*(\d+)\s*题[：:]\s*([^\n]+)/gm;
+      const qRegex = /^###\s+第\s*(\d+)\s*[题章][：:]\s*([^\n]+)/gm;
       const qMatches = [...modContent.matchAll(qRegex)];
       const questions = [];
 
@@ -1601,6 +1822,7 @@
     const t = getActiveTrack();
     if (t === 'rcf') return 'ai_iv_mastered_rcf';
     if (t === 'ue107') return 'ai_iv_mastered_ue107';
+    if (t === 'gameaipro') return 'ai_iv_mastered_gameaipro';
     return 'ai_iv_mastered';
   }
 
@@ -1644,6 +1866,17 @@
       if (activeTrack === 'ue107' && !window.INTERVIEW_MD_UE107) {
         tasks.push(loadScript('data-ue107.js?v=4', './data-ue107.js'));
       }
+      if (activeTrack === 'gameaipro') {
+        if (getActiveGapEdition() === 'deep') {
+          if (!window.INTERVIEW_MD_GAMEAIPRO_DEEP) {
+            tasks.push(loadScript('data-gameaipro-deep.js?v=5', './data-gameaipro-deep.js'));
+          }
+        } else {
+          if (!window.INTERVIEW_MD_GAMEAIPRO_CONCISE) {
+            tasks.push(loadScript('data-gameaipro-concise.js?v=5', './data-gameaipro-concise.js'));
+          }
+        }
+      }
 
       await Promise.all(tasks);
 
@@ -1653,6 +1886,11 @@
           activeMd = window.INTERVIEW_MD_RCF || '';
         } else if (activeTrack === 'ue107') {
           activeMd = window.INTERVIEW_MD_UE107 || '';
+        } else if (activeTrack === 'gameaipro') {
+          activeMd =
+            getActiveGapEdition() === 'deep' && window.INTERVIEW_MD_GAMEAIPRO_DEEP
+              ? window.INTERVIEW_MD_GAMEAIPRO_DEEP
+              : window.INTERVIEW_MD_GAMEAIPRO_CONCISE || '';
         } else {
           activeMd =
             getActiveEdition() === 'concise' && window.INTERVIEW_MD_CONCISE

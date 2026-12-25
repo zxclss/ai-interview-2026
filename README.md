@@ -8,7 +8,11 @@
 >   👉 主站 5 皮肤 & 抽认卡版：https://zxclss.github.io/ai-interview-2026/?track=ue107
 >   👉 独立专属精读 / 考前速刷 / 背题自测版：https://zxclss.github.io/ai-interview-2026/ue-107/
 >   - 📄 离线 Markdown 归档：[UE_CPP_Lua_107题大白话精解.md](./ue-107/UE_CPP_Lua_107题大白话精解.md)
-> - 🤖 **专题三：2026 AI 大模型算法 & Infra 高频面试 20 母题（80+ 连环追问，支持四阶精讲版 / 考前速背版）**
+> - 🧠 **专题三：《Game AI Pro》核心 18 章精读与 1:1 中英对照知识库（HTN 框架 / 单体&群体怪物表现 / NPC 协战）**
+>   👉 独立四模式双语阅读器（速通总结 / 上英下中 / 左右双栏 / 纯中文 + 羊皮纸护眼）：https://zxclss.github.io/ai-interview-2026/game-ai-pro/
+>   👉 主站 5 皮肤 & 速通/全文切换版：https://zxclss.github.io/ai-interview-2026/?track=gameaipro
+>   - 📄 离线 18 章双语 Markdown 归档：[./game-ai-pro/chapters/](./game-ai-pro/chapters/)（总计 102.3 万字符 + 89 张高清原书插图）
+> - 🤖 **专题四：2026 AI 大模型算法 & Infra 高频面试 20 母题（80+ 连环追问，支持四阶精讲版 / 考前速背版）**
 >   👉 https://zxclss.github.io/ai-interview-2026/?track=ai
 >   - ⚡ 考前 30 分钟速背精粹版 Markdown：[handbook_concise.md](./handbook_concise.md)
 
